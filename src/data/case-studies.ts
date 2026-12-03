@@ -8,8 +8,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     clientName: 'Nexus Retail Direct',
     clientIndustry: 'Retail & E-Commerce',
     category: 'Enterprise Fintech',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?q=80&w=1200&auto=format&fit=crop',
-    bannerUrl: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=1600&auto=format&fit=crop',
+    thumbnailUrl: '/images/cb-case-fintech.jpg',
+    bannerUrl: '/images/cb-case-fintech.jpg',
     metrics: [
       { label: 'Payment Success Rate', value: '98.4%', change: '+14%' },
       { label: 'Monthly GMV Processed', value: '₹4.2 Cr', change: '3.5x' },
@@ -36,8 +36,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     clientName: 'Horizon Infra Realty',
     clientIndustry: 'Real Estate & Property Development',
     category: 'Custom CRM & Automation',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop',
-    bannerUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop',
+    thumbnailUrl: '/images/cb-case-crm.jpg',
+    bannerUrl: '/images/cb-case-crm.jpg',
     metrics: [
       { label: 'Lead Response Time', value: '< 90 sec', change: '-80%' },
       { label: 'Daily Calls Logged', value: '3,800+', change: '+120%' },
@@ -64,8 +64,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     clientName: 'SkillPulse Academy',
     clientIndustry: 'EdTech & Online Learning',
     category: 'AI & Workflow Automation',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop',
-    bannerUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop',
+    thumbnailUrl: '/images/cb-case-ai.jpg',
+    bannerUrl: '/images/cb-case-ai.jpg',
     metrics: [
       { label: 'Autonomous Resolution', value: '76%', change: '+52%' },
       { label: 'Average Response Time', value: '8 sec', change: '-95%' },
@@ -92,8 +92,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     clientName: 'Kavita Logistics Network',
     clientIndustry: 'Supply Chain & Cold Logistics',
     category: 'Mobile & Cloud Software',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=1200&auto=format&fit=crop',
-    bannerUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1600&auto=format&fit=crop',
+    thumbnailUrl: '/images/cb-hero-visual.jpg',
+    bannerUrl: '/images/cb-hero-visual.jpg',
     metrics: [
       { label: 'Active Fleet Managed', value: '320+', change: '+45%' },
       { label: 'Route Fuel Savings', value: '18%', change: '-18%' },

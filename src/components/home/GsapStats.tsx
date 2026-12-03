@@ -1,93 +1,58 @@
 'use client';
 
-import React, { useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import { Building2, Server, Users, Award } from 'lucide-react';
+import React from 'react';
+import { Building2, Server, Users, ShieldCheck } from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const STATS = [
+const METRICS = [
   {
     icon: Building2,
     value: '120+',
-    label: 'Business Systems Delivered',
-    sub: 'ERP, CRM, SaaS & Mobile platforms',
-    color: 'text-[#1375bc]',
-    bg: 'bg-[#eaf4fc]',
+    label: 'Business Platforms Built',
+    sub: 'ERP, CRM, SaaS & Mobile Apps',
   },
   {
     icon: Server,
     value: '99.9%',
     label: 'Production Uptime SLA',
-    sub: 'Cloud-native & resilient architecture',
-    color: 'text-[#19a5c7]',
-    bg: 'bg-cyan-50',
+    sub: 'AWS & GCP Cloud Architecture',
   },
   {
     icon: Users,
     value: '48 Hrs',
-    label: 'Rapid Team Onboarding',
-    sub: 'Dedicated full-stack & mobile squads',
-    color: 'text-[#f4901e]',
-    bg: 'bg-[#fff6ea]',
+    label: 'Team Onboarding Speed',
+    sub: 'Dedicated Engineering Squads',
   },
   {
-    icon: Award,
+    icon: ShieldCheck,
     value: '100%',
-    label: 'IP Ownership & NDA',
-    sub: 'Full code & cloud control for clients',
-    color: 'text-[#103766]',
-    bg: 'bg-slate-100',
+    label: 'Client IP Ownership',
+    sub: 'NDA Protected & Clean Code',
   },
 ];
 
 export function GsapStats() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.from('.stat-card', {
-        y: 20,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 85%',
-          once: true,
-        },
-      });
-    },
-    { scope: containerRef }
-  );
-
   return (
-    <section ref={containerRef} className="relative z-10 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {STATS.map((stat) => {
-          const Icon = stat.icon;
-          return (
-            <div
-              key={stat.label}
-              className="stat-card bg-white rounded-2xl border border-slate-200/90 p-5 shadow-lg shadow-slate-900/5 flex items-start gap-4 hover-lift"
-            >
-              <div className={`w-12 h-12 rounded-xl ${stat.bg} ${stat.color} flex items-center justify-center flex-shrink-0`}>
-                <Icon className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="font-heading text-2xl sm:text-3xl font-extrabold text-[#103766]">
-                  {stat.value}
+    <section className="bg-[#091e3a] text-white py-10 border-b border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+          {METRICS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.label} className="flex items-center gap-4 pt-4 sm:pt-0 sm:pl-6 first:pl-0 first:pt-0">
+                <div className="w-11 h-11 rounded-xl bg-[#1375bc]/25 border border-[#19a5c7]/30 text-[#19a5c7] flex items-center justify-center flex-shrink-0">
+                  <Icon className="w-5 h-5" />
                 </div>
-                <div className="text-xs font-bold text-slate-800 mt-0.5">{stat.label}</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">{stat.sub}</div>
+                <div>
+                  <div className="font-heading text-2xl font-extrabold text-white leading-none">
+                    {item.value}
+                  </div>
+                  <div className="text-xs font-bold text-[#f4901e] mt-1">{item.label}</div>
+                  <div className="text-[11px] text-slate-400">{item.sub}</div>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </section>
   );
