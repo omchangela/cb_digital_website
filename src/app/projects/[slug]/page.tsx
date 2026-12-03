@@ -18,10 +18,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const study = CASE_STUDIES.find((c) => c.slug === slug);
 
-  if (!study) return { title: 'Case Study Not Found | Dunga Technologies' };
+  if (!study) return { title: 'Case Study Not Found | CB Digital Solutions' };
 
   return {
-    title: `${study.title} — Case Study | Dunga Technologies`,
+    title: `${study.title} — Case Study | CB Digital Solutions`,
     description: study.challenge,
     keywords: [study.clientName, study.category, ...study.techStack],
   };
@@ -53,12 +53,12 @@ export default async function CaseStudyDetailPage({ params }: Props) {
 
         {/* Hero */}
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xs space-y-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#246e7f]">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#1375bc]">
             <span>{study.clientName}</span>
             <span>•</span>
             <span>{study.clientIndustry}</span>
             <span>•</span>
-            <span className="bg-[#e6f4f7] px-2 py-0.5 rounded">{study.category}</span>
+            <span className="bg-[#eaf4fc] px-2 py-0.5 rounded">{study.category}</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
@@ -85,7 +85,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
           </div>
 
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-3">
-            <h2 className="text-base font-bold text-[#246e7f]">Dunga Technologies Solution</h2>
+            <h2 className="text-base font-bold text-[#1375bc]">CB Digital Solutions Architecture</h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{study.solution}</p>
           </div>
         </div>

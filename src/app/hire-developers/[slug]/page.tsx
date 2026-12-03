@@ -20,12 +20,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!developer) {
     return {
-      title: 'Developer Not Found | Dunga Technologies',
+      title: 'Developer Not Found | CB Digital Solutions',
     };
   }
 
   return {
-    title: `Hire ${developer.name} — ${developer.role} (${developer.experienceLabel}) | Dunga Technologies`,
+    title: `Hire ${developer.name} — ${developer.role} (${developer.experienceLabel}) | CB Digital Solutions`,
     description: `Hire ${developer.name}, a verified ${developer.role} with ${developer.experienceYears}+ years experience in ${developer.keyTechnologies.join(', ')}. Transparent rates, 1-week risk-free trial.`,
   };
 }

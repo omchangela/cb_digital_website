@@ -5,9 +5,9 @@ import { ArrowRight, Briefcase, TrendingUp, Sparkles, CheckCircle2 } from 'lucid
 import { CASE_STUDIES } from '@/data/case-studies';
 
 export const metadata: Metadata = {
-  title: 'Client Case Studies & Enterprise Engineering Portfolio | Dunga Technologies',
+  title: 'Client Case Studies & Business Software Portfolio | CB Digital Solutions',
   description:
-    'Explore real-world case studies showcasing how Dunga Technologies engineered high-performance CRM suites, payment engines, and mobile applications.',
+    'Explore real-world case studies showcasing how CB Digital Solutions engineered custom CRM suites, payment engines, AI assistants, and mobile applications.',
 };
 
 export default function ProjectsPage() {
@@ -29,7 +29,7 @@ export default function ProjectsPage() {
             Client Case Studies & <span className="text-[#246E7F]">Engineering Portfolio</span>
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-            Real enterprise case studies breaking down the technical challenges, architecture choices, and business ROI delivered by Dunga Technologies.
+            Real enterprise case studies breaking down the technical challenges, architecture choices, and business ROI delivered by CB Digital Solutions.
           </p>
         </div>
 

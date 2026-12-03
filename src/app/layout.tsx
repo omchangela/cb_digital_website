@@ -18,48 +18,48 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://dungatechnologies.com'),
+  metadataBase: new URL('https://cbdigitalsolutions.com'),
   title: {
-    default: 'Dunga Technologies — Enterprise Software, In-House Source Code & SaaS Marketplace',
-    template: '%s | Dunga Technologies',
+    default: 'CB Digital Solutions — Business Software Services & Enterprise Engineering',
+    template: '%s | CB Digital Solutions',
   },
   description:
-    'Acquire 100% full source code, CRM systems, SaaS platforms, and digital products built exclusively by Dunga Technologies. Includes lifetime updates and optional 24-48h server setup services.',
+    'CB Digital Solutions builds custom business software, ERP & CRM platforms, SaaS applications, mobile apps, AI automation, and cloud architecture tailored for modern enterprises.',
   keywords: [
-    'Dunga Technologies',
-    'buy source code',
-    'Next.js CRM',
-    'OmniFlow CRM',
-    'telecalling software',
-    'multi-gateway payment script',
-    'enterprise software development',
-    'SaaS boilerplate',
-    'server installation service',
-    'custom web application development',
+    'CB Digital Solutions',
+    'CB Digit Technology',
+    'business software services',
+    'custom software development',
+    'enterprise ERP CRM development',
+    'SaaS engineering',
+    'mobile app development',
+    'AI workflow automation',
+    'cloud DevOps services',
+    'dedicated software engineers',
   ],
-  authors: [{ name: 'Dunga Technologies Private Limited', url: 'https://dungatechnologies.com' }],
-  creator: 'Dunga Technologies',
+  authors: [{ name: 'CB Digital Solutions', url: 'https://cbdigitalsolutions.com' }],
+  creator: 'CB Digital Solutions',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://dungatechnologies.com',
-    siteName: 'Dunga Technologies',
-    title: 'Dunga Technologies — Enterprise Software & Code Marketplace',
+    url: 'https://cbdigitalsolutions.com',
+    siteName: 'CB Digital Solutions',
+    title: 'CB Digital Solutions — Innovate. Grow. Succeed.',
     description:
-      'Production-ready full source code, CRM suites, and enterprise engineering with zero vendor lock-in.',
+      'End-to-end business software services: custom enterprise platforms, SaaS engineering, mobile apps, AI automation, and dedicated engineering teams.',
     images: [
       {
         url: '/logo.png',
         width: 800,
-        height: 600,
-        alt: 'Dunga Technologies',
+        height: 800,
+        alt: 'CB Digital Solutions',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dunga Technologies — Enterprise Software & Code Marketplace',
-    description: '100% full source code, lifetime updates & 24-48h server installation.',
+    title: 'CB Digital Solutions — Business Software Services',
+    description: 'Custom enterprise software, SaaS platforms, mobile apps & AI automation.',
     images: ['/logo.png'],
   },
   robots: {
@@ -75,8 +75,6 @@ export const metadata: Metadata = {
   },
 };
 
-
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -85,72 +83,29 @@ export default function RootLayout({
   const jsonLdOrg = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Dunga Technologies',
-    url: 'https://dungatechnologies.com',
-    logo: 'https://dungatechnologies.com/logo.png',
+    name: 'CB Digital Solutions',
+    url: 'https://cbdigitalsolutions.com',
+    logo: 'https://cbdigitalsolutions.com/logo.png',
     description:
-      'Official enterprise software engineering firm and proprietary source code marketplace.',
+      'Business software engineering company delivering custom ERP, CRM, SaaS platforms, mobile applications, AI automation, and cloud infrastructure.',
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+91-80-4567-8900',
+      telephone: '+91-81219-23831',
       contactType: 'customer support',
       areaServed: ['IN', 'US', 'GB', 'AE', 'SG'],
-      availableLanguage: ['English', 'Hindi'],
+      availableLanguage: ['English', 'Hindi', 'Gujarati'],
     },
-    sameAs: [
-      'https://github.com/dungatechnologies',
-      'https://linkedin.com/company/dungatechnologies',
-      'https://twitter.com/dungatech',
-    ],
   };
 
   return (
     <html lang="en" className={`${jakartaSans.variable} ${outfit.variable} scroll-smooth`}>
       <head>
-        {/* Google tag (gtag.js) */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-WS0N122M6S"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-WS0N122M6S');
-            `,
-          }}
-        />
-        {/* End Google tag (gtag.js) */}
-
-        {/* Google Tag Manager */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PDWL7N8B');`,
-          }}
-        />
-        {/* End Google Tag Manager */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrg) }}
         />
       </head>
-      <body suppressHydrationWarning className="font-sans antialiased text-slate-900 bg-white min-h-screen">
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-PDWL7N8B"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
-        {/* End Google Tag Manager (noscript) */}
+      <body suppressHydrationWarning className="font-sans antialiased text-[#0b1f3a] bg-white min-h-screen">
         <ClientProviders>{children}</ClientProviders>
       </body>
     </html>

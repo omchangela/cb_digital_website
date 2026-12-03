@@ -3,105 +3,100 @@
 import React from 'react';
 import Link from 'next/link';
 import {
-  Code2,
-  Smartphone,
   Layers,
+  Globe,
+  Smartphone,
+  Cpu,
   Cloud,
   Users,
-  Server,
-  ShieldCheck,
-  Zap,
   Sparkles,
   ArrowRight,
   CheckCircle2,
-  Headphones,
   Calculator,
-  Wrench,
 } from 'lucide-react';
 import { SERVICES } from '@/data/services';
-import { useCurrency } from '@/context/CurrencyContext';
-import { ThreeDIcon, ThreeDIconType } from '@/components/ui/ThreeDIcon';
 
-const serviceIconMap: Record<string, ThreeDIconType> = {
-  'hire-developers': 'users',
-  'ready-made-code-solutions': 'code',
-  'codecanyon-script-installation': 'cloud',
-  'custom-web-development': 'layers',
-  'mobile-app-development': 'phone',
-  'saas-mvp-development': 'rocket',
-  'database-performance-tuning': 'cpu',
-  'security-code-audit': 'shield',
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  Layers,
+  Globe,
+  Smartphone,
+  Cpu,
+  Cloud,
+  Users,
 };
 
 export default function ServicesPage() {
-  const { formatPrice } = useCurrency();
-
   return (
     <div className="bg-gradient-to-b from-slate-50 via-white to-slate-50 min-h-screen py-12 sm:py-20 relative overflow-hidden">
-      
-      {/* Background Dot Pattern */}
-      <div className="absolute inset-0 bg-dot-pattern opacity-30 pointer-events-none"></div>
+      <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 relative z-10">
-        
         {/* Header */}
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 bg-[#e6f4f7] border border-[#246e7f]/20 text-[#246e7f] text-xs font-bold px-3.5 py-1.5 rounded-full">
-            <Sparkles className="w-3.5 h-3.5 text-[#E06527]" />
-            <span>ENTERPRISE ENGINEERING & ARCHITECTURE</span>
+          <div className="inline-flex items-center gap-2 bg-[#eaf4fc] border border-[#1375bc]/20 text-[#1375bc] text-xs font-bold px-3.5 py-1.5 rounded-full">
+            <Sparkles className="w-3.5 h-3.5 text-[#f4901e]" />
+            <span>BUSINESS SOFTWARE SERVICES</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-heading leading-tight">
-            Custom Software Solutions & <span className="text-[#246E7F]">Engineering Roster</span>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#103766] tracking-tight font-heading leading-tight">
+            Custom Software Engineering for{' '}
+            <span className="text-[#1375bc]">Modern Enterprises</span>
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl font-normal">
-            From high-velocity full-stack Next.js web applications to cross-platform mobile apps and cloud infrastructure, we build robust systems tailored to your technical requirements with 100% IP ownership.
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+            From custom ERP &amp; CRM platforms to multi-tenant SaaS products, mobile apps, and AI
+            workflow automation, CB Digital Solutions builds reliable software tailored to your business.
           </p>
         </div>
 
-        {/* Services List Grid with 3D Icons */}
+        {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {SERVICES.map((service, idx) => {
-            const iconName = serviceIconMap[service.slug] || 'layers';
+            const Icon = ICON_MAP[service.icon] || Layers;
+            const isOrange = idx % 2 === 1;
+
             return (
               <div
                 key={service.id}
-                className="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-9 shadow-sm hover:shadow-2xl hover:border-[#246e7f]/40 transition-all duration-300 flex flex-col justify-between hover-lift relative overflow-hidden group"
+                className="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-9 shadow-sm hover:shadow-xl hover:border-[#1375bc]/40 transition-all duration-300 flex flex-col justify-between hover-lift group"
               >
                 <div className="space-y-5">
                   <div className="flex items-center justify-between">
-                    <div className="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center p-2 border border-slate-100 shadow-inner group-hover:scale-105 transition-transform duration-300 animate-float-slow" style={{ animationDelay: `${idx * 0.25}s` }}>
-                      <ThreeDIcon name={iconName} size={48} />
+                    <div
+                      className={`w-14 h-14 rounded-2xl flex items-center justify-center ${
+                        isOrange
+                          ? 'bg-[#fff6ea] text-[#f4901e]'
+                          : 'bg-[#eaf4fc] text-[#1375bc]'
+                      }`}
+                    >
+                      <Icon className="w-7 h-7" />
                     </div>
-                    <span className="text-xs font-extrabold text-[#246e7f] bg-[#e6f4f7] px-3.5 py-1 rounded-full border border-[#246e7f]/20">
-                      ⏱ {service.timeline}
+                    <span className="text-xs font-bold text-[#103766] bg-slate-100 px-3.5 py-1.5 rounded-full">
+                      {service.timeline}
                     </span>
                   </div>
 
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 group-hover:text-[#246e7f] transition-colors font-heading">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#103766] group-hover:text-[#1375bc] transition-colors font-heading">
                       {service.title}
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
                       {service.shortDescription}
                     </p>
                   </div>
 
-                  {/* Deliverables Checklist */}
                   <div className="space-y-2.5 pt-2">
                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block">
-                      Included Deliverables:
+                      Key Deliverables:
                     </span>
                     <ul className="space-y-2 text-xs font-medium text-slate-700">
-                      {service.deliverables.map((d, dIdx) => (
-                        <li key={dIdx} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      {service.deliverables.map((d) => (
+                        <li key={d} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#19a5c7] shrink-0 mt-0.5" />
                           <span>{d}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  {/* Tech stack */}
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {service.techStack.map((tech) => (
                       <span
@@ -114,23 +109,20 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                {/* Card Action */}
-                <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
-                  <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">
-                      Starting Investment
-                    </span>
-                    <span className="text-lg font-black text-slate-900 font-heading">
-                      {formatPrice(service.startingPriceINR, service.startingPriceUSD)}
-                    </span>
-                  </div>
+                <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between gap-4">
+                  <Link
+                    href="/contact"
+                    className="text-xs font-bold text-[#f4901e] hover:underline"
+                  >
+                    Request Proposal
+                  </Link>
 
                   <Link
                     href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-2 text-xs font-bold text-white bg-[#246e7f] hover:bg-[#1b5563] px-5 py-2.5 rounded-xl shadow-xs transition-all group"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#103766] hover:bg-[#1375bc] text-white text-xs font-bold transition-colors"
                   >
-                    <span>View Full Scope</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+                    <span>Explore Service</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>
@@ -138,21 +130,23 @@ export default function ServicesPage() {
           })}
         </div>
 
-        {/* Bottom Banner */}
-        <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-10 border border-slate-800 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
-          <div className="space-y-2 relative z-10">
-            <h3 className="text-xl font-extrabold text-white font-heading">Have a custom technical challenge?</h3>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-xl font-normal">
-              Schedule a 30-minute scoping call with our lead technical architect to discuss your database modeling, scaling roadmap, and API requirements.
+        {/* Bottom Estimator Banner */}
+        <div className="rounded-3xl bg-[#091e3a] text-white p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <h3 className="font-heading text-2xl font-extrabold">
+              Not sure about scope or budget?
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300">
+              Use our interactive Project Cost &amp; Timeline Estimator to plan your software build in
+              under 2 minutes.
             </p>
           </div>
-
           <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 bg-[#E06527] hover:bg-[#c95318] text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-all shadow-lg shrink-0 relative z-10 hover:scale-105"
+            href="/project-estimation"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#f4901e] hover:bg-[#d97706] text-white font-bold text-sm transition-all whitespace-nowrap"
           >
-            <Headphones className="w-4 h-4" />
-            <span>Book Free Architecture Session</span>
+            <Calculator className="w-4 h-4" />
+            <span>Launch Cost Estimator</span>
           </Link>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { GsapStats } from '@/components/home/GsapStats';
 import { TechnologySolutionsSection } from '@/components/home/TechnologySolutionsSection';
 import { FlexibleEngagementSection } from '@/components/home/FlexibleEngagementSection';
 import { TechStackShowcase } from '@/components/home/TechStackShowcase';
-import { WhyChooseDungaSection } from '@/components/home/WhyChooseDungaSection';
+import { WhyChooseCBSection } from '@/components/home/WhyChooseCBSection';
 import { OurWorkSection } from '@/components/home/OurWorkSection';
 import { GsapTestimonials } from '@/components/home/GsapTestimonials';
 import { CtaBanner } from '@/components/home/CtaBanner';
@@ -17,7 +17,7 @@ export default function HomePage() {
       <TechnologySolutionsSection />
       <FlexibleEngagementSection />
       <TechStackShowcase />
-      <WhyChooseDungaSection />
+      <WhyChooseCBSection />
       <OurWorkSection />
       <GsapTestimonials />
       <CtaBanner />

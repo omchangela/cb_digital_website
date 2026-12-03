@@ -16,9 +16,9 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     city: 'Surat',
     country: 'India',
     type: 'Headquarters',
-    address: 'Dunga Tech Park, Ring Road, Vesu, Surat, Gujarat 395007',
+    address: 'CB Digital Solutions Hub, Ring Road, Vesu, Surat, Gujarat 395007',
     phone: '+91 81219 23831',
-    email: 'surat@dungatechnologies.com',
+    email: 'info@cbdigitalsolutions.com',
     hours: 'Mon - Sat: 9:30 AM - 7:30 PM IST',
     isMain: true,
   },
@@ -29,7 +29,7 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     type: 'Innovation Hub',
     address: 'SG Highway Tech Corridor, Prahlad Nagar, Ahmedabad, Gujarat 380015',
     phone: '+91 98765 43211',
-    email: 'ahmedabad@dungatechnologies.com',
+    email: 'ahmedabad@cbdigitalsolutions.com',
     hours: 'Mon - Sat: 9:30 AM - 7:30 PM IST',
   },
   {
@@ -39,7 +39,7 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     type: 'Tech Hub',
     address: 'Outer Ring Road, Bellandur, Bengaluru, Karnataka 560103',
     phone: '+91 80 4567 8900',
-    email: 'bengaluru@dungatechnologies.com',
+    email: 'bengaluru@cbdigitalsolutions.com',
     hours: 'Mon - Fri: 9:00 AM - 7:00 PM IST',
   },
   {
@@ -49,7 +49,7 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     type: 'Regional Office',
     address: 'Bandra Kurla Complex (BKC), Mumbai, Maharashtra 400051',
     phone: '+91 22 6789 0123',
-    email: 'mumbai@dungatechnologies.com',
+    email: 'mumbai@cbdigitalsolutions.com',
     hours: 'Mon - Fri: 9:30 AM - 6:30 PM IST',
   },
   {
@@ -59,7 +59,7 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     type: 'Global Desk',
     address: 'Dubai Silicon Oasis, DTEC Hub, Dubai, United Arab Emirates',
     phone: '+971 4 392 7800',
-    email: 'dubai@dungatechnologies.com',
+    email: 'dubai@cbdigitalsolutions.com',
     hours: 'Mon - Fri: 9:00 AM - 6:00 PM GST',
   },
 ];

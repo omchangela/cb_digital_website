@@ -21,7 +21,7 @@ import { HireDevelopersDirectory } from '@/components/developers/HireDevelopersD
 import { BookDevelopersWidget } from '@/components/developers/BookDevelopersWidget';
 
 export const metadata: Metadata = {
-  title: 'Hire Verified Developers On-Demand — Next.js, React, Node.js, Python, Flutter | Dunga Technologies',
+  title: 'Hire Dedicated Software Engineers — Next.js, React, Node.js, Python, Flutter | CB Digital Solutions',
   description:
     'Hire pre-vetted senior software engineers starting at transparent hourly rates. View hire-ready profiles, skill proficiencies, GitHub code history, and request similar developers with 1-week risk-free trial.',
 };
@@ -246,7 +246,7 @@ export default function HireDevelopersPage() {
               Frequently Asked Questions
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
-              Everything you need to know about hiring dedicated developers with Dunga Technologies.
+              Everything you need to know about hiring dedicated software engineers with CB Digital Solutions.
             </p>
           </div>
 

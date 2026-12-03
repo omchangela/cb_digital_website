@@ -15,22 +15,24 @@ export const TESTIMONIALS: Testimonial[] = [
     id: 'test-1',
     name: 'Vikram Mehta',
     role: 'Founder & CEO',
-    company: 'LeadScale Agency',
-    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop',
+    company: 'LeadScale Operations',
+    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop',
     rating: 5,
-    productOrService: 'OmniFlow AI CRM Source Code',
-    content: 'Buying the source code from Dunga Technologies saved our development team at least 4 months of hard engineering. The Next.js and FastAPI architecture is remarkably clean and well-documented.',
+    productOrService: 'Custom CRM & Workflow Automation',
+    content:
+      'CB Digital Solutions replaced three disconnected tools with one custom CRM tailored to our sales floor. Our team productivity jumped within the first month of rollout.',
     verifiedBuyer: true,
   },
   {
     id: 'test-2',
     name: 'Sarah Jenkins',
-    role: 'Product Manager',
+    role: 'VP of Product',
     company: 'FinSync Global',
     avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop',
     rating: 5,
-    productOrService: 'DungaPay Multi-Gateway Engine',
-    content: 'We opted for the Extended License + Server Installation add-on. Dunga’s engineers set up our AWS infrastructure and configured Razorpay & Stripe in less than 36 hours. Superb service!',
+    productOrService: 'SaaS Platform & Cloud Architecture',
+    content:
+      'Their engineering discipline is outstanding. CB Digital Solutions architected our multi-tenant SaaS portal, automated CI/CD on AWS, and delivered every milestone on schedule.',
     verifiedBuyer: true,
   },
   {
@@ -40,8 +42,9 @@ export const TESTIMONIALS: Testimonial[] = [
     company: 'Kavita Logistics',
     avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop',
     rating: 5,
-    productOrService: 'FleetPulse Dispatch Suite',
-    content: 'The Flutter mobile app and real-time GPS map tracking worked right out of the box. Our dispatch team is handling 300+ truck routes seamlessly every day.',
+    productOrService: 'Mobile App & Dispatch ERP',
+    content:
+      'The Flutter driver app and real-time dispatch dashboard transformed our daily operations. Our team now manages 300+ active routes with complete visibility.',
     verifiedBuyer: true,
   },
   {
@@ -51,15 +54,16 @@ export const TESTIMONIALS: Testimonial[] = [
     company: 'BrightSteps EdTech',
     avatarUrl: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=200&auto=format&fit=crop',
     rating: 5,
-    productOrService: 'AetherBot AI SaaS Script',
-    content: 'The multi-tenant architecture allowed us to deploy white-labeled AI bots for 12 of our partner institutes. The RAG knowledge retrieval is accurate with zero hallucinations.',
+    productOrService: 'AI Support & Analytics Platform',
+    content:
+      'CB Digital Solutions built an AI assistant and analytics suite that cut our support response times by over 90% while keeping all student data strictly private.',
     verifiedBuyer: true,
   },
 ];
 
 export interface FAQ {
   id: string;
-  category: 'General' | 'Licensing & Source Code' | 'Installation & Support' | 'Payments & Invoicing';
+  category: 'General' | 'Engagement & Delivery' | 'Security & IP' | 'Support & Scaling';
   question: string;
   answer: string;
 }
@@ -67,32 +71,30 @@ export interface FAQ {
 export const FAQS: FAQ[] = [
   {
     id: 'faq-1',
-    category: 'Licensing & Source Code',
-    question: 'What is the difference between a Regular License and an Extended License?',
-    answer: 'The Regular License permits you or your single client to use the software on one commercial domain or project where end-users are not charged directly for access. The Extended License allows you to use the software in a project where end-users pay for access (such as a SaaS offering or paid subscription model) or for multiple client domains.',
+    category: 'Engagement & Delivery',
+    question: 'What types of business software does CB Digital Solutions build?',
+    answer:
+      'We specialize in custom enterprise software including ERP & CRM systems, B2B SaaS platforms, customer portals, iOS & Android mobile apps, AI workflow automation, and cloud/API integrations tailored to your business processes.',
   },
   {
     id: 'faq-2',
-    category: 'Installation & Support',
-    question: 'How does the Server Setup & Installation Add-on work?',
-    answer: 'When you purchase a product with the Server Setup add-on, you will immediately receive a secure form in your Customer Dashboard to submit your VPS (e.g., Ubuntu, DigitalOcean, AWS) or cPanel details. Our senior engineers deploy the code, configure databases, setup SSL certificates, and hand over the live system within 24 to 48 hours.',
+    category: 'Security & IP',
+    question: 'Do we get 100% ownership of the custom software and intellectual property?',
+    answer:
+      'Yes. Every custom software engagement is backed by a strict NDA and Master Services Agreement guaranteeing 100% client ownership of the source code, architecture, and data.',
   },
   {
     id: 'faq-3',
-    category: 'Licensing & Source Code',
-    question: 'Do I get complete source code and lifetime updates?',
-    answer: 'Yes! All source code purchases include 100% unencrypted frontend, backend, and database migration files. You receive lifetime access to future minor version updates and bug fixes via your Dunga customer account dashboard.',
+    category: 'Engagement & Delivery',
+    question: 'How do you structure project timelines and pricing?',
+    answer:
+      'We offer both fixed-scope milestone delivery for well-defined projects and dedicated monthly engineering retainers for evolving products. You receive transparent sprint demos every two weeks.',
   },
   {
     id: 'faq-4',
-    category: 'Payments & Invoicing',
-    question: 'Can I pay in INR or USD? Do you provide GST tax invoices?',
-    answer: 'Yes, we accept payments in both Indian Rupees (INR via UPI, Netbanking, Cards, Razorpay) and International Currencies (USD via Stripe and PayPal). Every purchase automatically generates a downloadable GST/tax compliant invoice.',
-  },
-  {
-    id: 'faq-5',
-    category: 'General',
-    question: 'Can Dunga Technologies customize or build new features for my business?',
-    answer: 'Absolutely. We offer custom software engineering, white-label branding, and dedicated engineering sprints. You can request a custom quote directly from our Services or Contact page.',
+    category: 'Support & Scaling',
+    question: 'Do you provide post-launch maintenance, cloud hosting, and SLA support?',
+    answer:
+      'Absolutely. After launch, we provide ongoing SLA maintenance, security patching, cloud performance monitoring, and feature enhancements as your business grows.',
   },
 ];

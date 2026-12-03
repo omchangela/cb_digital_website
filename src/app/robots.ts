@@ -5,8 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/checkout/success'],
+      disallow: ['/admin'],
     },
-    sitemap: 'https://dungatechnologies.com/sitemap.xml',
+    sitemap: 'https://cbdigitalsolutions.com/sitemap.xml',
   };
 }

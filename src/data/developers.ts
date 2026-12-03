@@ -123,7 +123,7 @@ export const DEVELOPERS_DATA: DeveloperProfile[] = [
         role: 'Lead Full-Stack Architect',
       },
       {
-        title: 'Multi-Gateway Billing Engine (DungaPay)',
+        title: 'Multi-Gateway Billing Engine (CBPay)',
         description: 'Engineered failover payment orchestrator auto-switching between Razorpay, Stripe, and Cashfree with automated GST invoices.',
         techStack: ['Node.js', 'TypeScript', 'PostgreSQL', 'Docker', 'Stripe API'],
         role: 'Backend & Payment Engineer',

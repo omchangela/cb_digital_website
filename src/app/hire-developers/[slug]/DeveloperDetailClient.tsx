@@ -469,7 +469,7 @@ export const DeveloperDetailClient: React.FC<DeveloperDetailClientProps> = ({ de
 
             {/* Guarantees Box */}
             <div className="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-3 text-xs text-slate-600">
-              <h4 className="font-bold text-slate-900">Dunga Guarantee Included:</h4>
+              <h4 className="font-bold text-slate-900">CB Digital Solutions Guarantee Included:</h4>
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-emerald-600 shrink-0" />

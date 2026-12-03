@@ -219,8 +219,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className="font-bold text-slate-900 block">General Sales & Custom Quotes</span>
-                    <a href="mailto:contact@dungatechnologies.com" className="text-[#246e7f] hover:underline">
-                      contact@dungatechnologies.com
+                    <a href="mailto:info@cbdigitalsolutions.com" className="text-[#1375bc] hover:underline">
+                      info@cbdigitalsolutions.com
                     </a>
                   </div>
                 </div>
@@ -251,7 +251,7 @@ export default function ContactPage() {
               {/* Instant WhatsApp Action */}
               <div className="pt-4 border-t border-slate-100 space-y-2">
                 <a
-                  href="https://wa.me/15553286591?text=Hello%20Dunga%20Technologies,%20I%20need%20custom%20solutions%20or%20developer%20hiring."
+                  href="https://wa.me/918121923831?text=Hello%20CB%20Digital%20Solutions,%20I%20would%20like%20to%20discuss%20a%20business%20software%20project."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3.5 rounded-xl shadow-md transition-all active:scale-95"
@@ -260,7 +260,7 @@ export default function ContactPage() {
                   <span>Company WhatsApp (+1 (555) 328-6591)</span>
                 </a>
                 <a
-                  href="https://wa.me/918121923831?text=Hello%20Dunga%20Technologies,%20I%20need%20custom%20solutions%20or%20developer%20hiring."
+                  href="https://wa.me/918121923831?text=Hello%20CB%20Digital%20Solutions,%20I%20would%20like%20to%20discuss%20a%20business%20software%20project."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs py-2.5 rounded-xl transition-all active:scale-95"

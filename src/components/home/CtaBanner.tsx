@@ -2,63 +2,43 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Mail, Sparkles } from 'lucide-react';
-import { ThreeDIcon } from '@/components/ui/ThreeDIcon';
+import { ArrowRight, Calculator } from 'lucide-react';
 
 export function CtaBanner() {
   return (
-    <section className="py-20 bg-white border-b border-slate-100 relative overflow-hidden">
+    <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Banner with split dark teal to orange gradient */}
-        <div className="bg-gradient-to-r from-slate-950 via-[#133c46] to-[#e06527] rounded-3xl p-8 sm:p-14 text-white shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-10 relative overflow-hidden border border-slate-800">
-          
-          {/* Subtle Ambient Radial Glow */}
-          <div className="absolute -right-16 -top-16 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
-
-          {/* Left Text with 3D Rocket Icon */}
-          <div className="space-y-4 max-w-2xl text-left relative z-10 flex flex-col sm:flex-row items-start gap-6">
-            <div className="animate-float-slow shrink-0 hidden sm:block">
-              <ThreeDIcon name="rocket" size={68} />
-            </div>
-
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 text-teal-200 border border-white/20">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                <span>LET&apos;S BUILD SOMETHING EXTRAORDINARY</span>
-              </div>
-
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight font-heading">
-                Ready to Hire Top Developers or Launch Your Next Platform?
-              </h2>
-
-              <p className="text-xs sm:text-sm text-teal-100/90 leading-relaxed max-w-xl font-normal">
-                Onboard pre-vetted engineers in 24–48 hours, acquire ready-made Next.js codebases, or get custom enterprise software engineered with 100% source code ownership.
-              </p>
+        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#091e3a] via-[#103766] to-[#1375bc] px-6 py-12 sm:px-12 sm:py-16 text-white shadow-2xl">
+          <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#f4901e]/25 blur-[90px] pointer-events-none" />
+          <div className="relative max-w-3xl mx-auto text-center space-y-5">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider">
+              Let&apos;s Build Together
+            </span>
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+              Ready to Build Your Custom Business Software?
+            </h2>
+            <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+              Discuss your goals with our solution architects. Get a clear technical roadmap, timeline,
+              and transparent budget estimate within 24 hours.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#f4901e] hover:bg-[#d97706] text-white font-bold text-sm shadow-3d-orange transition-all"
+              >
+                <span>Book Free Consultation</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/project-estimation"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all"
+              >
+                <Calculator className="w-4 h-4 text-[#19a5c7]" />
+                <span>Use Cost Estimator</span>
+              </Link>
             </div>
           </div>
-
-          {/* Right Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0 w-full lg:w-auto relative z-10">
-            <Link
-              href="/hire-developers"
-              className="w-full sm:w-auto px-8 py-4 bg-white text-slate-950 hover:bg-slate-100 font-extrabold text-sm rounded-2xl shadow-xl transition-all text-center flex items-center justify-center gap-2 group hover:scale-105 duration-300"
-            >
-              <span>Hire Developers</span>
-              <ArrowRight className="w-4 h-4 text-[#246E7F] group-hover:translate-x-1.5 transition-transform" />
-            </Link>
-
-            <Link
-              href="/contact"
-              className="w-full sm:w-auto px-7 py-4 bg-white/10 hover:bg-white/20 text-white font-extrabold text-sm rounded-2xl border border-white/30 transition-all text-center flex items-center justify-center gap-2 backdrop-blur-xs"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Contact Us</span>
-            </Link>
-          </div>
-
         </div>
-
       </div>
     </section>
   );

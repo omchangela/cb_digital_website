@@ -48,13 +48,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = findService(slug);
 
   if (!service) {
-    return { title: 'Service Not Found | Dunga Technologies' };
+    return { title: 'Service Not Found | CB Digital Solutions' };
   }
 
   return {
-    title: `${service.title} — Enterprise Engineering | Dunga Technologies`,
+    title: `${service.title} — Business Software Services | CB Digital Solutions`,
     description: service.shortDescription,
-    keywords: [service.title, ...service.techStack, 'custom software development', 'Dunga Technologies'],
+    keywords: [service.title, ...service.techStack, 'business software services', 'CB Digital Solutions'],
   };
 }
 
@@ -84,7 +84,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
         {/* Hero Banner */}
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xs space-y-6">
-          <div className="inline-flex items-center gap-2 bg-[#e6f4f7] border border-[#246e7f]/20 text-[#246e7f] text-xs font-bold px-3 py-1 rounded-full">
+          <div className="inline-flex items-center gap-2 bg-[#eaf4fc] border border-[#1375bc]/20 text-[#1375bc] text-xs font-bold px-3 py-1 rounded-full">
             <Zap className="w-3.5 h-3.5" />
             <span>Estimated Delivery: {service.timeline}</span>
           </div>
@@ -119,7 +119,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <div className="space-y-4">
                 {service.processSteps.map((step) => (
                   <div key={step.step} className="flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-full bg-[#e6f4f7] text-[#246e7f] font-bold text-xs flex items-center justify-center flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#eaf4fc] text-[#1375bc] font-bold text-xs flex items-center justify-center flex-shrink-0">
                       {step.step}
                     </div>
                     <div>
@@ -155,7 +155,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <ul className="space-y-2.5 text-xs text-slate-700">
                 {service.deliverables.map((del, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#246e7f] flex-shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#1375bc] flex-shrink-0 mt-0.5" />
                     <span>{del}</span>
                   </li>
                 ))}
@@ -164,17 +164,17 @@ export default async function ServiceDetailPage({ params }: Props) {
               <div className="pt-4 border-t border-slate-100 space-y-3">
                 <Link
                   href="/contact"
-                  className="w-full bg-[#246e7f] hover:bg-[#1a515e] text-white font-bold text-xs py-3.5 rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2"
+                  className="w-full bg-[#f4901e] hover:bg-[#d97706] text-white font-bold text-xs py-3.5 rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2"
                 >
                   <Headphones className="w-4 h-4" />
                   <span>Request Scoping & Quote</span>
                 </Link>
 
                 <a
-                  href="https://wa.me/919999999999?text=Hello%20Dunga%20Technologies,%20I%20am%20interested%20in%20your%20services."
+                  href="https://wa.me/918121923831?text=Hello%20CB%20Digital%20Solutions,%20I%20am%20interested%20in%20your%20business%20software%20services."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-3 rounded-xl transition-colors flex items-center justify-center gap-2"
+                  className="w-full bg-[#103766] hover:bg-[#1375bc] text-white font-bold text-xs py-3 rounded-xl transition-colors flex items-center justify-center gap-2"
                 >
                   <span>Chat on WhatsApp</span>
                 </a>

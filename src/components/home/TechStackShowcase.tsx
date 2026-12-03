@@ -1,67 +1,126 @@
-import React from 'react';
-import { Sparkles } from 'lucide-react';
-import { TechBrandIcon } from '@/components/ui/TechBrandIcons';
+'use client';
 
-const TECH_ITEMS = [
-  { name: 'Next.js 15', iconKey: 'next', category: 'Frontend & SSR', tag: 'Expert', iconBg: 'bg-black text-white p-2' },
-  { name: 'React 19', iconKey: 'react', category: 'Web UI', tag: 'Expert', iconBg: 'bg-[#0f172a] p-2' },
-  { name: 'Node.js', iconKey: 'node', category: 'Backend & APIs', tag: 'Expert', iconBg: 'bg-[#052e16] p-2' },
-  { name: 'Laravel 11', iconKey: 'laravel', category: 'PHP & Enterprise', tag: 'Advanced', iconBg: 'bg-[#450a0a] p-2' },
-  { name: 'Flutter', iconKey: 'flutter', category: 'iOS & Android', tag: 'Expert', iconBg: 'bg-[#082f49] p-2' },
-  { name: 'Python & AI', iconKey: 'python', category: 'RAG & Automation', tag: 'Expert', iconBg: 'bg-[#1e293b] p-2' },
-  { name: 'PostgreSQL', iconKey: 'postgres', category: 'Database & SQL', tag: 'Expert', iconBg: 'bg-[#0c4a6e] p-2' },
-  { name: 'AWS & Docker', iconKey: 'aws', category: 'Cloud Infrastructure', tag: 'Expert', iconBg: 'bg-[#1c1917] p-2' },
-  { name: 'TypeScript', iconKey: 'typescript', category: 'Type-Safe Web', tag: 'Expert', iconBg: 'bg-[#1e3a8a] p-2' },
-  { name: 'Tailwind CSS', iconKey: 'tailwind', category: 'Design Systems', tag: 'Expert', iconBg: 'bg-[#083344] p-2' },
+import React, { useState } from 'react';
+import { Code2, Server, Smartphone, Cpu, Cloud } from 'lucide-react';
+
+const STACK_CATEGORIES = [
+  {
+    id: 'frontend',
+    label: 'Frontend & Web',
+    icon: Code2,
+    items: [
+      { name: 'Next.js 16', role: 'App Router & SSR' },
+      { name: 'React 19', role: 'Interactive UI' },
+      { name: 'TypeScript', role: 'Type-Safe Code' },
+      { name: 'Tailwind CSS', role: 'Design Systems' },
+      { name: 'GSAP / Motion', role: 'Smooth Animations' },
+    ],
+  },
+  {
+    id: 'backend',
+    label: 'Backend & Data',
+    icon: Server,
+    items: [
+      { name: 'Node.js / NestJS', role: 'Scalable APIs' },
+      { name: 'Python / FastAPI', role: 'High-Speed Services' },
+      { name: 'PostgreSQL', role: 'Relational Core' },
+      { name: 'Redis', role: 'Caching & Queues' },
+      { name: 'Prisma ORM', role: 'Schema & Migrations' },
+    ],
+  },
+  {
+    id: 'mobile',
+    label: 'Mobile Apps',
+    icon: Smartphone,
+    items: [
+      { name: 'Flutter', role: 'iOS & Android' },
+      { name: 'React Native', role: 'Cross-Platform' },
+      { name: 'Swift & Kotlin', role: 'Native Modules' },
+      { name: 'Firebase', role: 'Push & Realtime' },
+      { name: 'Offline Sync', role: 'Field Reliability' },
+    ],
+  },
+  {
+    id: 'ai',
+    label: 'AI & Automation',
+    icon: Cpu,
+    items: [
+      { name: 'OpenAI / Claude', role: 'LLM Workflows' },
+      { name: 'pgvector', role: 'Semantic Search' },
+      { name: 'LangChain', role: 'Agent Pipelines' },
+      { name: 'WhatsApp Cloud', role: 'Automated Messaging' },
+      { name: 'BI Dashboards', role: 'Executive Insights' },
+    ],
+  },
+  {
+    id: 'cloud',
+    label: 'Cloud & DevOps',
+    icon: Cloud,
+    items: [
+      { name: 'AWS & GCP', role: 'Cloud Infrastructure' },
+      { name: 'Docker', role: 'Containerization' },
+      { name: 'GitHub Actions', role: 'CI/CD Automation' },
+      { name: 'Nginx', role: 'Reverse Proxy & SSL' },
+      { name: 'Terraform', role: 'Infrastructure as Code' },
+    ],
+  },
 ];
 
 export function TechStackShowcase() {
+  const [activeTab, setActiveTab] = useState('frontend');
+  const current = STACK_CATEGORIES.find((c) => c.id === activeTab) || STACK_CATEGORIES[0];
+
   return (
-    <section className="py-20 sm:py-24 bg-white border-b border-slate-100 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#e6f4f7] text-[#246E7F] border border-[#246E7F]/20">
-            <Sparkles className="w-3.5 h-3.5 text-[#E06527]" />
-            <span>MODERN FULL-STACK CAPABILITIES</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading leading-tight">
-            Engineered with the World&apos;s Best <span className="text-[#246E7F]">Tech Stack</span>
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#eaf4fc] text-[#1375bc] text-xs font-bold uppercase tracking-wider mb-3">
+            Modern Technology Stack
+          </span>
+          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#103766]">
+            Proven Technologies Built for Longevity
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Our engineers build with battle-tested modern architectures ensuring lightning performance, 99.99% uptime, and clean maintainable code.
+          <p className="text-slate-600 text-sm sm:text-base mt-3">
+            We choose battle-tested frameworks and cloud infrastructure that keep your software fast,
+            secure, and easy for your team to maintain.
           </p>
         </div>
 
-        {/* Tech Icon Badges Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-          {TECH_ITEMS.map((item, idx) => (
-            <div
-              key={idx}
-              className="bg-slate-50 hover:bg-white p-4.5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-xl hover:border-[#246E7F]/40 transition-all duration-300 flex flex-col justify-between space-y-3.5 group hover-lift cursor-pointer"
-            >
-              <div className="flex items-center justify-between">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-xs border border-slate-200/60 bg-white group-hover:scale-110 transition-transform duration-300`}>
-                  <TechBrandIcon name={item.iconKey} className="w-6 h-6 object-contain" />
-                </div>
-                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/80">
-                  {item.tag}
-                </span>
-              </div>
+        {/* Category Tabs */}
+        <div className="flex flex-wrap justify-center gap-2 mb-8">
+          {STACK_CATEGORIES.map((cat) => {
+            const Icon = cat.icon;
+            const active = cat.id === activeTab;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveTab(cat.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                  active
+                    ? 'bg-[#103766] text-white shadow-md'
+                    : 'bg-slate-100 text-slate-700 hover:bg-[#eaf4fc] hover:text-[#1375bc]'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                <span>{cat.label}</span>
+              </button>
+            );
+          })}
+        </div>
 
-              <div>
-                <div className="text-sm font-extrabold text-slate-900 group-hover:text-[#246E7F] transition-colors font-heading">
-                  {item.name}
-                </div>
-                <div className="text-[11px] text-slate-500 font-medium">
-                  {item.category}
-                </div>
-              </div>
+        {/* Stack Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {current.items.map((item) => (
+            <div
+              key={item.name}
+              className="rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#1375bc]/40 p-5 text-center transition-all hover-lift"
+            >
+              <div className="font-heading font-bold text-base text-[#103766]">{item.name}</div>
+              <div className="text-xs text-slate-500 mt-1">{item.role}</div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
