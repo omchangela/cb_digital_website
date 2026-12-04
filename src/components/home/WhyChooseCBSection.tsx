@@ -1,105 +1,147 @@
 'use client';
 
-import React from 'react';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import React, { useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+import { Check, X } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const STEPS = [
   {
     num: '01',
     title: 'Discovery & Process Audit',
-    desc: 'We map your operational workflows, user roles, and third-party integrations before writing a single line of code.',
+    desc: 'We map your operational workflows, user permissions, and third-party integrations before engineering begins.',
+    badge: 'bg-[#1375bc] text-white',
   },
   {
     num: '02',
-    title: 'UI/UX & System Blueprint',
-    desc: 'Interactive prototypes, database schema design, and a fixed milestone roadmap signed off with your team.',
+    title: 'Architecture & UI Blueprint',
+    desc: 'Interactive Figma prototypes, database schemas, and a milestone schedule signed off with your leadership team.',
+    badge: 'bg-[#19a5c7] text-white',
   },
   {
     num: '03',
     title: 'Agile Sprint Engineering',
-    desc: 'Bi-weekly staging builds, automated testing, and transparent progress reviews so you stay in full control.',
+    desc: 'Bi-weekly staging builds, automated QA, and clean Git commits so you see measurable progress every week.',
+    badge: 'bg-[#f4901e] text-white',
   },
   {
     num: '04',
-    title: 'Cloud Launch & SLA Support',
-    desc: 'Zero-downtime deployment, team onboarding, and ongoing cloud monitoring & feature evolution.',
+    title: 'Cloud Launch & SLA Continuity',
+    desc: 'Zero-downtime deployment on AWS/GCP, staff onboarding, and ongoing performance & security monitoring.',
+    badge: 'bg-emerald-500 text-white',
   },
 ];
 
 export function WhyChooseCBSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.from('.process-step-card', {
+        x: 24,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+    },
+    { scope: containerRef }
+  );
+
   return (
-    <section className="py-20 bg-slate-50 border-y border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Horizontal 4-Step Delivery Timeline */}
-        <div>
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#eaf4fc] text-[#1375bc] text-xs font-bold uppercase tracking-wider mb-3">
-              How We Deliver
+    <section
+      ref={containerRef}
+      className="py-20 lg:py-24 bg-[#091c38] bg-gradient-to-b from-[#091c38] via-[#0d264a] to-[#091c38] text-white relative overflow-hidden"
+    >
+      <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-[#1375bc]/20 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 -left-20 w-80 h-80 rounded-full bg-[#f4901e]/15 blur-[120px] pointer-events-none" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-[#19a5c7]/30 text-[#19a5c7] text-xs font-bold uppercase tracking-wider">
+              02 / Engineering Process
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#103766]">
-              From Business Challenge to Production Software
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+              A Disciplined Process From Discovery to Scale
             </h2>
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Every project is structured around clear milestones, transparent codebases, and full
+              intellectual property ownership.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="lg:col-span-7 space-y-4">
             {STEPS.map((step) => (
               <div
                 key={step.num}
-                className="bg-white rounded-2xl border border-slate-200 p-6 relative hover-lift"
+                className="process-step-card p-6 sm:p-7 rounded-2xl border border-white/10 bg-white/[0.05] hover:bg-white/[0.09] hover:border-[#19a5c7]/40 transition-all flex items-start gap-5 backdrop-blur-sm"
               >
-                <div className="font-heading text-4xl font-black text-[#1375bc]/15 mb-3">
+                <span
+                  className={`w-11 h-11 rounded-xl font-heading text-base font-black flex items-center justify-center flex-shrink-0 shadow-md ${step.badge}`}
+                >
                   {step.num}
+                </span>
+                <div>
+                  <h3 className="font-heading text-lg font-extrabold text-white">{step.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                    {step.desc}
+                  </p>
                 </div>
-                <div className="inline-block px-2.5 py-0.5 rounded-md bg-[#fff6ea] text-[#f4901e] text-[11px] font-bold mb-2">
-                  Step {step.num}
-                </div>
-                <h3 className="font-heading font-bold text-lg text-[#103766]">{step.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Comparison Block: Generic Tools vs CB Digital Custom Software */}
+        {/* Colorful Comparison Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white rounded-3xl border border-slate-200 p-7 sm:p-8">
-            <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-              Generic Off-the-Shelf Software
-            </div>
-            <h3 className="font-heading text-xl font-bold text-slate-800 mb-5">
-              Why Growing Businesses Outgrow Rigid Tools
+          <div className="rounded-2xl p-7 sm:p-9 bg-white/[0.05] border border-white/10 space-y-5">
+            <span className="inline-block px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 text-[11px] font-bold uppercase tracking-wider">
+              Off-the-Shelf Tools
+            </span>
+            <h3 className="font-heading text-xl font-extrabold text-white">
+              Limitations of Generic Software
             </h3>
-            <ul className="space-y-3 text-sm text-slate-600">
+            <ul className="space-y-3 text-sm text-slate-300">
               {[
-                'Escalating per-user monthly subscription fees as your team grows',
-                'Forced to change your business workflows to fit rigid templates',
-                'Disconnected spreadsheets and manual CSV exports between tools',
-                'Zero control over feature roadmap or data residency',
+                'Escalating per-seat subscription costs as headcount grows',
+                'Rigid templates that force your team into workarounds',
+                'Manual CSV exports across disconnected billing & CRM tools',
+                'No ownership of source code or product roadmap',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <XCircle className="w-4 h-4 text-rose-400 flex-shrink-0 mt-1" />
+                  <X className="w-4 h-4 text-rose-400 shrink-0 mt-1" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="bg-[#103766] text-white rounded-3xl border border-[#1375bc] p-7 sm:p-8 shadow-xl">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#f4901e] mb-2">
-              CB Digital Solutions Approach
-            </div>
-            <h3 className="font-heading text-xl font-bold text-white mb-5">
-              Custom Business Software You Own &amp; Control
+          <div className="rounded-2xl p-7 sm:p-9 bg-gradient-to-br from-[#1375bc] via-[#103766] to-[#0c274d] border border-[#19a5c7]/40 shadow-2xl space-y-5">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#f4901e] text-white text-[11px] font-bold uppercase tracking-wider">
+              CB Digital Solutions
+            </span>
+            <h3 className="font-heading text-xl font-extrabold text-white">
+              Custom Software Built Around Your Business
             </h3>
-            <ul className="space-y-3 text-sm text-slate-200">
+            <ul className="space-y-3 text-sm text-slate-100">
               {[
-                '100% intellectual property ownership with zero per-seat lock-in',
-                'Built around your exact approvals, billing, and reporting logic',
-                'Unified API integrations with Tally, Zoho, WhatsApp & payment gateways',
-                'Dedicated cloud hosting, security hardening & long-term SLA support',
+                '100% IP ownership with zero per-user licensing lock-in',
+                'Workflows, approvals & GST/tax logic tailored to your ops',
+                'Direct two-way API sync with Tally, Zoho, WhatsApp & gateways',
+                'Dedicated cloud hosting, security hardening & SLA support',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#19a5c7] flex-shrink-0 mt-1" />
+                  <Check className="w-4 h-4 text-[#f4901e] shrink-0 mt-1" />
                   <span>{item}</span>
                 </li>
               ))}

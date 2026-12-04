@@ -106,7 +106,7 @@ export const DeveloperFiltersBar: React.FC<DeveloperFiltersBarProps> = ({
           placeholder="Search by role, dev ID, technology (e.g. Next.js, Node.js, Python, AWS, Flutter)..."
           value={filters.searchQuery}
           onChange={(e) => handleInputChange('searchQuery', e.target.value)}
-          className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#246E7F] focus:border-transparent transition-all shadow-inner"
+          className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8] focus:border-transparent transition-all shadow-inner"
         />
         {filters.searchQuery && (
           <button
@@ -129,7 +129,7 @@ export const DeveloperFiltersBar: React.FC<DeveloperFiltersBarProps> = ({
           <select
             value={filters.role}
             onChange={(e) => handleInputChange('role', e.target.value)}
-            className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#246E7F]"
+            className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
           >
             {ROLES.map((r) => (
               <option key={r} value={r}>
@@ -147,7 +147,7 @@ export const DeveloperFiltersBar: React.FC<DeveloperFiltersBarProps> = ({
           <select
             value={filters.technology}
             onChange={(e) => handleInputChange('technology', e.target.value)}
-            className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#246E7F]"
+            className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
           >
             {POPULAR_TECHS.map((t) => (
               <option key={t} value={t}>
@@ -165,7 +165,7 @@ export const DeveloperFiltersBar: React.FC<DeveloperFiltersBarProps> = ({
           <select
             value={filters.experienceBracket}
             onChange={(e) => handleInputChange('experienceBracket', e.target.value)}
-            className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#246E7F]"
+            className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
           >
             {EXPERIENCE_BRACKETS.map((exp) => (
               <option key={exp.value} value={exp.value}>
@@ -183,7 +183,7 @@ export const DeveloperFiltersBar: React.FC<DeveloperFiltersBarProps> = ({
           <select
             value={filters.engagement}
             onChange={(e) => handleInputChange('engagement', e.target.value)}
-            className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#246E7F]"
+            className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
           >
             {ENGAGEMENTS.map((eng) => (
               <option key={eng} value={eng}>
@@ -201,7 +201,7 @@ export const DeveloperFiltersBar: React.FC<DeveloperFiltersBarProps> = ({
           <select
             value={filters.availability}
             onChange={(e) => handleInputChange('availability', e.target.value)}
-            className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#246E7F]"
+            className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
           >
             {AVAILABILITY_OPTIONS.map((avail) => (
               <option key={avail.value} value={avail.value}>
@@ -222,7 +222,7 @@ export const DeveloperFiltersBar: React.FC<DeveloperFiltersBarProps> = ({
         {isFiltered && (
           <button
             onClick={onReset}
-            className="flex items-center gap-1.5 text-xs font-semibold text-[#E06527] hover:text-[#c4531c] transition-colors"
+            className="flex items-center gap-1.5 text-xs font-semibold text-[#f97316] hover:text-[#c4531c] transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset All Filters

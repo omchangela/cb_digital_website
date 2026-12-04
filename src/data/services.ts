@@ -169,7 +169,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'service-dedicated-engineering-teams',
-    slug: 'hire-developers',
+    slug: 'dedicated-engineering-teams',
     aliases: ['dedicated-teams', 'staff-augmentation', 'ui-ux-design'],
     title: 'Dedicated Engineering Teams & UI/UX',
     tagline: 'Extend your in-house capacity with vetted full-stack engineers, mobile developers, and product designers.',

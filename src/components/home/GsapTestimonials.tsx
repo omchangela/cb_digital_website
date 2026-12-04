@@ -1,111 +1,134 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Star, ChevronDown, Quote } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+import { Plus, Minus, Star } from 'lucide-react';
 import { TESTIMONIALS, FAQS } from '@/data/testimonials';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function GsapTestimonials() {
   const [openFaqId, setOpenFaqId] = useState<string>(FAQS[0]?.id || '');
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.from('.test-anim-card', {
+        y: 22,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top 84%',
+          once: true,
+        },
+      });
+    },
+    { scope: containerRef }
+  );
 
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* Testimonials */}
-        <div>
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#eaf4fc] text-[#1375bc] text-xs font-bold uppercase tracking-wider mb-3">
-              Client Stories
-            </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#103766]">
-              Trusted by Growing Businesses
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-3">
-              Hear from founders, CTOs, and operations leaders running their businesses on software
-              engineered by CB Digital Solutions.
-            </p>
-          </div>
+    <section
+      ref={containerRef}
+      className="py-20 bg-gradient-to-b from-[#eef5fc] via-[#f5f9fe] to-[#fff8f0] border-b border-slate-200"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left: Client Testimonials */}
+          <div className="lg:col-span-7 space-y-6">
+            <div>
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#fff6ea] text-[#f4901e] text-xs font-bold uppercase tracking-wider mb-2">
+                06 / Client Outcomes
+              </span>
+              <h2 className="font-heading text-3xl font-extrabold text-[#103766]">
+                Trusted by Operations &amp; Product Leaders
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {TESTIMONIALS.map((item) => (
-              <div
-                key={item.id}
-                className="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 flex flex-col justify-between hover-lift"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {TESTIMONIALS.map((item, idx) => (
+                <div
+                  key={item.id}
+                  className={`test-anim-card bg-white rounded-2xl border p-6 flex flex-col justify-between space-y-4 shadow-sm hover-lift ${
+                    idx % 2 === 0 ? 'border-[#1375bc]/25' : 'border-[#f4901e]/25'
+                  }`}
+                >
+                  <div className="space-y-3">
                     <div className="flex items-center gap-0.5 text-[#f4901e]">
                       {Array.from({ length: item.rating }).map((_, i) => (
                         <Star key={i} className="w-3.5 h-3.5 fill-current" />
                       ))}
                     </div>
-                    <Quote className="w-4 h-4 text-[#1375bc]/40" />
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      &ldquo;{item.content}&rdquo;
+                    </p>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    &ldquo;{item.content}&rdquo;
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-200/80 flex items-center gap-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.avatarUrl}
-                    alt={item.name}
-                    className="w-10 h-10 rounded-full object-cover border border-slate-200"
-                  />
-                  <div className="min-w-0">
-                    <div className="text-xs font-bold text-[#103766] truncate">{item.name}</div>
-                    <div className="text-[11px] text-slate-500 truncate">
-                      {item.role}, {item.company}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Frequently Asked Questions */}
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-8">
-            <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#103766]">
-              Frequently Asked Questions
-            </h3>
-            <p className="text-slate-600 text-sm mt-2">
-              Common questions about our custom business software services and delivery process.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            {FAQS.map((faq) => {
-              const isOpen = openFaqId === faq.id;
-              return (
-                <div
-                  key={faq.id}
-                  className="rounded-2xl border border-slate-200 bg-white overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
-                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors"
-                  >
-                    <span className="font-heading font-bold text-sm sm:text-base text-[#103766]">
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#1375bc] flex-shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
+                  <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.avatarUrl}
+                      alt={item.name}
+                      className="w-9 h-9 rounded-full object-cover border border-[#1375bc]/30"
                     />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                      {faq.answer}
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-[#103766] truncate">{item.name}</div>
+                      <div className="text-[11px] text-slate-500 truncate">
+                        {item.role}, {item.company}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Interactive FAQ */}
+          <div className="lg:col-span-5 space-y-6">
+            <div>
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#eaf4fc] text-[#1375bc] text-xs font-bold uppercase tracking-wider mb-2">
+                Questions
+              </span>
+              <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#103766]">
+                Common Questions
+              </h3>
+            </div>
+
+            <div className="divide-y divide-slate-200 bg-white rounded-2xl border border-[#1375bc]/20 overflow-hidden shadow-sm">
+              {FAQS.map((faq) => {
+                const isOpen = openFaqId === faq.id;
+                return (
+                  <div key={faq.id}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
+                      className={`w-full px-5 py-4 text-left flex items-center justify-between gap-4 transition-colors ${
+                        isOpen ? 'bg-[#eaf4fc]/60' : 'hover:bg-slate-50'
+                      }`}
+                    >
+                      <span className="font-heading font-bold text-sm text-[#103766]">
+                        {faq.question}
+                      </span>
+                      {isOpen ? (
+                        <Minus className="w-4 h-4 text-[#f4901e] shrink-0" />
+                      ) : (
+                        <Plus className="w-4 h-4 text-[#1375bc] shrink-0" />
+                      )}
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-4 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed bg-[#eaf4fc]/25">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

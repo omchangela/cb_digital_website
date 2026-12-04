@@ -72,7 +72,7 @@ export const HireReadyDeveloperCard: React.FC<HireReadyDeveloperCardProps> = ({
         ? 'border-amber-200/90 hover:border-amber-400' 
         : isAvailableSoon 
         ? 'border-cyan-200/90 hover:border-cyan-400'
-        : 'border-slate-200/90 hover:border-[#246E7F]/50'
+        : 'border-slate-200/90 hover:border-[#1d6fe8]/50'
     }`}>
       
       {/* Top Real-Time Status Ribbon */}
@@ -117,7 +117,7 @@ export const HireReadyDeveloperCard: React.FC<HireReadyDeveloperCardProps> = ({
         <div className="flex items-start gap-4">
           
           {/* Company Logo Avatar with Status Ring */}
-          <div className="relative w-16 h-16 rounded-2xl overflow-hidden shrink-0 border-2 border-[#246E7F]/30 bg-white shadow-xs p-1.5 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+          <div className="relative w-16 h-16 rounded-2xl overflow-hidden shrink-0 border-2 border-[#1d6fe8]/30 bg-white shadow-xs p-1.5 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
             <Image
               src={developer.avatarUrl || '/logo.png'}
               alt={developer.name}
@@ -136,7 +136,7 @@ export const HireReadyDeveloperCard: React.FC<HireReadyDeveloperCardProps> = ({
             <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
               <Link
                 href={`/hire-developers/${developer.slug}`}
-                className="text-base sm:text-lg font-bold text-slate-900 hover:text-[#246E7F] transition-colors truncate"
+                className="text-base sm:text-lg font-bold text-slate-900 hover:text-[#1d6fe8] transition-colors truncate"
               >
                 {developer.name}
               </Link>
@@ -157,7 +157,7 @@ export const HireReadyDeveloperCard: React.FC<HireReadyDeveloperCardProps> = ({
                 </span>
               )}
               {developer.isSkillsAssessed && (
-                <span className="inline-flex items-center gap-1 text-[#E06527] font-medium">
+                <span className="inline-flex items-center gap-1 text-[#f97316] font-medium">
                   <Award className="w-3.5 h-3.5" />
                   Assessed
                 </span>
@@ -196,7 +196,7 @@ export const HireReadyDeveloperCard: React.FC<HireReadyDeveloperCardProps> = ({
             {developer.keyTechnologies.slice(0, 5).map((tech, idx) => (
               <span
                 key={idx}
-                className="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-50 border border-slate-200 text-slate-700 hover:bg-[#246E7F]/10 hover:text-[#246E7F] hover:border-[#246E7F]/30 transition-colors"
+                className="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-50 border border-slate-200 text-slate-700 hover:bg-[#1d6fe8]/10 hover:text-[#1d6fe8] hover:border-[#1d6fe8]/30 transition-colors"
               >
                 {tech}
               </span>
@@ -224,7 +224,7 @@ export const HireReadyDeveloperCard: React.FC<HireReadyDeveloperCardProps> = ({
           <div className="bg-slate-50 p-2 rounded-xl border border-slate-100">
             <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Commits</span>
             <span className="font-extrabold text-slate-800 text-xs flex items-center justify-center gap-1">
-              <GitCommit className="w-3 h-3 text-[#246E7F]" />
+              <GitCommit className="w-3 h-3 text-[#1d6fe8]" />
               {developer.weeklyCommits || 30}/wk
             </span>
           </div>
@@ -238,7 +238,7 @@ export const HireReadyDeveloperCard: React.FC<HireReadyDeveloperCardProps> = ({
           <div className="bg-slate-50 p-2 rounded-xl border border-slate-100">
             <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Response</span>
             <span className="font-extrabold text-slate-800 text-xs flex items-center justify-center gap-1">
-              <Timer className="w-3 h-3 text-[#E06527]" />
+              <Timer className="w-3 h-3 text-[#f97316]" />
               &lt;{developer.responseTimeMinutes || 10}m
             </span>
           </div>
@@ -247,7 +247,7 @@ export const HireReadyDeveloperCard: React.FC<HireReadyDeveloperCardProps> = ({
         {/* Rates / Cost at a Glance */}
         <div className="bg-gradient-to-r from-teal-50/70 to-emerald-50/70 border border-teal-100 rounded-xl p-3 flex items-center justify-between">
           <div>
-            <span className="text-[10px] uppercase font-bold text-[#246E7F] block">Starting Rate</span>
+            <span className="text-[10px] uppercase font-bold text-[#1d6fe8] block">Starting Rate</span>
             <div className="flex items-baseline gap-1">
               <span className="text-base font-extrabold text-slate-900">
                 {formatPrice(developer.hourlyRateINR, developer.hourlyRateUSD)}
@@ -284,7 +284,7 @@ export const HireReadyDeveloperCard: React.FC<HireReadyDeveloperCardProps> = ({
                 ? 'bg-amber-600 hover:bg-amber-700'
                 : isAvailableSoon
                 ? 'bg-cyan-600 hover:bg-cyan-700'
-                : 'bg-[#246E7F] hover:bg-[#1b5563]'
+                : 'bg-[#1d6fe8] hover:bg-[#070b14]'
             }`}
           >
             {isWorking ? 'Reserve Slot' : isAvailableSoon ? 'Pre-Book Slot' : 'Hire Developer'}
@@ -294,10 +294,10 @@ export const HireReadyDeveloperCard: React.FC<HireReadyDeveloperCardProps> = ({
         {/* Standout Feature: Request Similar Developer */}
         <button
           onClick={() => onRequestSimilarClick(developer)}
-          className="w-full py-2 px-3 text-[11px] font-semibold text-[#E06527] bg-[#E06527]/5 hover:bg-[#E06527]/10 border border-[#E06527]/20 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+          className="w-full py-2 px-3 text-[11px] font-semibold text-[#f97316] bg-[#f97316]/5 hover:bg-[#f97316]/10 border border-[#f97316]/20 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           title={`Find another engineer with ${developer.keyTechnologies.slice(0, 3).join(', ')} experience`}
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#E06527]" />
+          <Sparkles className="w-3.5 h-3.5 text-[#f97316]" />
           Request Similar Available Dev
         </button>
       </div>

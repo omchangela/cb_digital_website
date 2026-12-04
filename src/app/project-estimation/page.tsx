@@ -3,9 +3,9 @@ import React from 'react';
 import { ProjectEstimator } from '@/components/estimation/ProjectEstimator';
 
 export const metadata: Metadata = {
-  title: 'Instant Project Cost & Timeline Estimator — CB Digital Solutions',
+  title: 'Instant Business Software Cost & Timeline Estimator | CB Digital Solutions',
   description:
-    'Calculate transparent cost, milestone timeline, and tech stack estimates for your custom web application, mobile app, CRM, or CodeCanyon setup.',
+    'Calculate transparent cost, milestone timeline, and architecture scope for your custom ERP, CRM, SaaS platform, mobile app, or AI workflow automation.',
 };
 
 export default function ProjectEstimationPage() {

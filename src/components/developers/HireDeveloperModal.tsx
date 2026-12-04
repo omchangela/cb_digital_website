@@ -263,7 +263,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
       <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-8 animate-in zoom-in-95 duration-200">
         
         {/* Modal Header */}
-        <div className="bg-gradient-to-r from-[#246E7F] to-[#1b5563] text-white p-6 relative">
+        <div className="bg-gradient-to-r from-[#1d6fe8] to-[#070b14] text-white p-6 relative">
           <button
             onClick={onClose}
             className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
@@ -283,7 +283,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#E06527] text-white shadow-xs">
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f97316] text-white shadow-xs">
                   Hire Ready
                 </span>
                 {developer.isVerified && (
@@ -317,15 +317,15 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                     onClick={() => setSelectedModel('Hourly')}
                     className={`p-3.5 rounded-2xl border text-left transition-all ${
                       selectedModel === 'Hourly'
-                        ? 'border-[#246E7F] bg-[#246E7F]/5 ring-2 ring-[#246E7F]/20'
+                        ? 'border-[#1d6fe8] bg-[#1d6fe8]/5 ring-2 ring-[#1d6fe8]/20'
                         : 'border-slate-200 bg-white hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-xs font-bold text-slate-900">Hourly Rate</span>
-                      <Clock className="w-4 h-4 text-[#246E7F]" />
+                      <Clock className="w-4 h-4 text-[#1d6fe8]" />
                     </div>
-                    <p className="text-lg font-extrabold text-[#246E7F]">
+                    <p className="text-lg font-extrabold text-[#1d6fe8]">
                       {formatPrice(developer.hourlyRateINR, developer.hourlyRateUSD)} <span className="text-xs font-normal text-slate-500">/hr</span>
                     </p>
                     <p className="text-[11px] text-slate-500 mt-1">Flexible hours, tracked timesheet</p>
@@ -336,15 +336,15 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                     onClick={() => setSelectedModel('Dedicated')}
                     className={`p-3.5 rounded-2xl border text-left transition-all ${
                       selectedModel === 'Dedicated'
-                        ? 'border-[#246E7F] bg-[#246E7F]/5 ring-2 ring-[#246E7F]/20'
+                        ? 'border-[#1d6fe8] bg-[#1d6fe8]/5 ring-2 ring-[#1d6fe8]/20'
                         : 'border-slate-200 bg-white hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-xs font-bold text-slate-900">Dedicated Full-Time</span>
-                      <Briefcase className="w-4 h-4 text-[#246E7F]" />
+                      <Briefcase className="w-4 h-4 text-[#1d6fe8]" />
                     </div>
-                    <p className="text-lg font-extrabold text-[#246E7F]">
+                    <p className="text-lg font-extrabold text-[#1d6fe8]">
                       {formatPrice(developer.monthlyRateINR, developer.monthlyRateUSD)} <span className="text-xs font-normal text-slate-500">/mo</span>
                     </p>
                     <p className="text-[11px] text-slate-500 mt-1">160 hrs/mo, 100% dedicated to you</p>
@@ -355,15 +355,15 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                     onClick={() => setSelectedModel('Project-Based')}
                     className={`p-3.5 rounded-2xl border text-left transition-all ${
                       selectedModel === 'Project-Based'
-                        ? 'border-[#246E7F] bg-[#246E7F]/5 ring-2 ring-[#246E7F]/20'
+                        ? 'border-[#1d6fe8] bg-[#1d6fe8]/5 ring-2 ring-[#1d6fe8]/20'
                         : 'border-slate-200 bg-white hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-xs font-bold text-slate-900">Fixed Project</span>
-                      <Calendar className="w-4 h-4 text-[#246E7F]" />
+                      <Calendar className="w-4 h-4 text-[#1d6fe8]" />
                     </div>
-                    <p className="text-lg font-extrabold text-[#E06527]">
+                    <p className="text-lg font-extrabold text-[#f97316]">
                       Custom Quote
                     </p>
                     <p className="text-[11px] text-slate-500 mt-1">Milestone delivery roadmap</p>
@@ -399,7 +399,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                       placeholder="e.g. Rahul Sharma"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#246E7F] focus:border-transparent bg-slate-50/50"
+                      className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8] focus:border-transparent bg-slate-50/50"
                     />
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                       placeholder="rahul@company.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#246E7F] focus:border-transparent bg-slate-50/50"
+                      className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8] focus:border-transparent bg-slate-50/50"
                     />
                   </div>
                 </div>
@@ -431,7 +431,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                       placeholder="+91 97235 43570"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#246E7F] focus:border-transparent bg-slate-50/50"
+                      className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8] focus:border-transparent bg-slate-50/50"
                     />
                   </div>
                   <span className="text-[10px] text-slate-500 mt-1 block">
@@ -448,7 +448,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                       placeholder="e.g. Acme Tech Pvt Ltd"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#246E7F] focus:border-transparent bg-slate-50/50"
+                      className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8] focus:border-transparent bg-slate-50/50"
                     />
                   </div>
                 </div>
@@ -464,7 +464,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                   placeholder={`Describe what you want ${developer.shortName || developer.name} to build, scale, or maintain...`}
                   value={projectDescription}
                   onChange={(e) => setProjectDescription(e.target.value)}
-                  className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#246E7F] focus:border-transparent bg-slate-50/50"
+                  className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8] focus:border-transparent bg-slate-50/50"
                 ></textarea>
               </div>
 
@@ -487,7 +487,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSendingOtp}
-                  className="px-6 py-2.5 bg-[#246E7F] hover:bg-[#1b5563] disabled:opacity-75 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-xs sm:text-sm"
+                  className="px-6 py-2.5 bg-[#1d6fe8] hover:bg-[#070b14] disabled:opacity-75 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-xs sm:text-sm"
                 >
                   {isSendingOtp ? (
                     <>
@@ -530,7 +530,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                       setStep('FORM');
                       setOtpError('');
                     }}
-                    className="text-[#246e7f] hover:underline text-[11px] font-sans font-semibold ml-1"
+                    className="text-[#1d6fe8] hover:underline text-[11px] font-sans font-semibold ml-1"
                   >
                     Edit
                   </button>
@@ -559,7 +559,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                     value={digit}
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                    className="w-11 h-13 sm:w-12 sm:h-14 text-center text-xl font-black text-slate-900 bg-slate-50 border-2 border-slate-300 focus:border-[#246e7f] focus:bg-white focus:ring-2 focus:ring-[#246e7f]/20 rounded-xl transition-all"
+                    className="w-11 h-13 sm:w-12 sm:h-14 text-center text-xl font-black text-slate-900 bg-slate-50 border-2 border-slate-300 focus:border-[#1d6fe8] focus:bg-white focus:ring-2 focus:ring-[#1d6fe8]/20 rounded-xl transition-all"
                   />
                 ))}
               </div>
@@ -577,7 +577,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                   type="button"
                   onClick={() => executeVerification()}
                   disabled={isVerifyingOtp || otpValues.some((d) => d === '')}
-                  className="w-full py-3 bg-[#246E7F] hover:bg-[#1b5563] disabled:opacity-50 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-xs sm:text-sm"
+                  className="w-full py-3 bg-[#1d6fe8] hover:bg-[#070b14] disabled:opacity-50 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-xs sm:text-sm"
                 >
                   {isVerifyingOtp ? (
                     <>
@@ -610,7 +610,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                       type="button"
                       onClick={handleResendOtp}
                       disabled={isSendingOtp}
-                      className="inline-flex items-center gap-1 text-[#246e7f] hover:underline font-bold"
+                      className="inline-flex items-center gap-1 text-[#1d6fe8] hover:underline font-bold"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Resend WhatsApp OTP</span>
@@ -651,7 +651,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Rate Terms:</span>
-                  <span className="font-bold text-[#246E7F]">
+                  <span className="font-bold text-[#1d6fe8]">
                     {selectedModel === 'Hourly' ? `${formatPrice(developer.hourlyRateINR, developer.hourlyRateUSD)} / hour` : `${formatPrice(developer.monthlyRateINR, developer.monthlyRateUSD)} / month`}
                   </span>
                 </div>
@@ -665,7 +665,7 @@ export const HireDeveloperModal: React.FC<HireDeveloperModalProps> = ({
 
               <button
                 onClick={handleReset}
-                className="px-8 py-2.5 bg-[#246E7F] text-white font-bold rounded-xl hover:bg-[#1b5563] shadow-md transition-all text-xs sm:text-sm"
+                className="px-8 py-2.5 bg-[#1d6fe8] text-white font-bold rounded-xl hover:bg-[#070b14] shadow-md transition-all text-xs sm:text-sm"
               >
                 Done
               </button>

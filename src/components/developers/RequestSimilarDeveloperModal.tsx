@@ -73,7 +73,7 @@ export function RequestSimilarDeveloperModal({ developer, baseDeveloper, isOpen 
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Header with Pre-selected Developer Badge */}
             <div>
-              <div className="inline-flex items-center gap-1.5 bg-[#fff3eb] text-[#e06527] border border-[#fbd8c4] text-[11px] font-bold px-3 py-0.5 rounded-full mb-2">
+              <div className="inline-flex items-center gap-1.5 bg-[#fff7ed] text-[#f97316] border border-[#fbd8c4] text-[11px] font-bold px-3 py-0.5 rounded-full mb-2">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Request Similar Developer</span>
               </div>
@@ -87,12 +87,12 @@ export function RequestSimilarDeveloperModal({ developer, baseDeveloper, isOpen 
 
             {/* Auto Pre-Selected Criteria Box */}
             <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 space-y-2.5">
-              <span className="text-[10px] font-mono uppercase font-bold text-[#246e7f] block">
+              <span className="text-[10px] font-mono uppercase font-bold text-[#1d6fe8] block">
                 Auto-Matched Skill & Experience Profile:
               </span>
               <div className="flex flex-wrap gap-2 text-xs font-semibold text-slate-800">
                 <span className="bg-white border border-slate-200 px-2.5 py-1 rounded-lg">
-                  Role: <strong className="text-[#246e7f]">{targetDev.role}</strong>
+                  Role: <strong className="text-[#1d6fe8]">{targetDev.role}</strong>
                 </span>
                 <span className="bg-white border border-slate-200 px-2.5 py-1 rounded-lg">
                   Exp: <strong className="text-slate-900">{targetDev.experienceLabel}</strong>
@@ -105,7 +105,7 @@ export function RequestSimilarDeveloperModal({ developer, baseDeveloper, isOpen 
                 {targetDev.keyTechnologies.map((tech) => (
                   <span
                     key={tech}
-                    className="bg-[#e6f4f7] text-[#246e7f] text-[10px] font-mono font-bold px-2 py-0.5 rounded-md"
+                    className="bg-[#f1f5f9] text-[#1d6fe8] text-[10px] font-mono font-bold px-2 py-0.5 rounded-md"
                   >
                     {tech}
                   </span>
@@ -123,7 +123,7 @@ export function RequestSimilarDeveloperModal({ developer, baseDeveloper, isOpen 
                   placeholder="e.g. Vikram Sharma"
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#246e7f]"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
                 />
               </div>
               <div>
@@ -134,7 +134,7 @@ export function RequestSimilarDeveloperModal({ developer, baseDeveloper, isOpen 
                   placeholder="vikram@company.com"
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#246e7f]"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
                 />
               </div>
             </div>
@@ -148,7 +148,7 @@ export function RequestSimilarDeveloperModal({ developer, baseDeveloper, isOpen 
                   placeholder="+91 81219 23831"
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#246e7f]"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
                 />
               </div>
               <div>
@@ -156,7 +156,7 @@ export function RequestSimilarDeveloperModal({ developer, baseDeveloper, isOpen 
                 <select
                   value={teamSize}
                   onChange={(e) => setTeamSize(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#246e7f]"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
                 >
                   <option value="1 Developer">1 Matching Developer</option>
                   <option value="2-3 Developers">2–3 Developers (Sprint Squad)</option>
@@ -174,7 +174,7 @@ export function RequestSimilarDeveloperModal({ developer, baseDeveloper, isOpen 
                 placeholder="Describe your current repository, immediate sprint goals, or ideal start date..."
                 value={projectBrief}
                 onChange={(e) => setProjectBrief(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#246e7f]"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
               />
             </div>
 
@@ -186,7 +186,7 @@ export function RequestSimilarDeveloperModal({ developer, baseDeveloper, isOpen 
 
               <button
                 type="submit"
-                className="w-full sm:w-auto bg-[#246e7f] hover:bg-[#1a515e] text-white font-bold text-xs px-6 py-2.5 rounded-xl transition-all shadow-md shadow-[#246e7f]/20 flex items-center justify-center gap-1.5 active:scale-95"
+                className="w-full sm:w-auto bg-[#1d6fe8] hover:bg-[#070b14] text-white font-bold text-xs px-6 py-2.5 rounded-xl transition-all shadow-md shadow-[#1d6fe8]/20 flex items-center justify-center gap-1.5 active:scale-95"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Request Matching Profiles</span>

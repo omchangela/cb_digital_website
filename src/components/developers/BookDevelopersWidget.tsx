@@ -50,8 +50,8 @@ export function BookDevelopersWidget() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 bg-[#e6f4f7] border border-[#246e7f]/20 text-[#246e7f] text-xs font-bold px-3.5 py-1 rounded-full shadow-xs">
-              <Users className="w-3.5 h-3.5 text-[#e06527]" />
+            <div className="inline-flex items-center gap-2 bg-[#f1f5f9] border border-[#1d6fe8]/20 text-[#1d6fe8] text-xs font-bold px-3.5 py-1 rounded-full shadow-xs">
+              <Users className="w-3.5 h-3.5 text-[#f97316]" />
               <span>On-Demand Engineering Squad</span>
             </div>
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
@@ -65,7 +65,7 @@ export function BookDevelopersWidget() {
           <div className="flex items-center gap-3">
             <Link
               href="/hire-developers"
-              className="bg-[#246e7f] hover:bg-[#1a515e] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#246e7f]/20 flex items-center gap-1.5"
+              className="bg-[#1d6fe8] hover:bg-[#070b14] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#1d6fe8]/20 flex items-center gap-1.5"
             >
               <span>View All Engineer Profiles</span>
               <ArrowRight className="w-4 h-4" />
@@ -76,7 +76,7 @@ export function BookDevelopersWidget() {
         {/* Interactive Hourly Estimator Bar */}
         <div className="bg-slate-50 border border-slate-200/90 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xs">
           <div className="space-y-1 text-center lg:text-left">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#246e7f]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1d6fe8]">
               Interactive Hourly Cost Estimator
             </span>
             <h3 className="text-base sm:text-lg font-bold text-slate-900">
@@ -90,7 +90,7 @@ export function BookDevelopersWidget() {
           <div className="w-full lg:w-96 space-y-2">
             <div className="flex items-center justify-between text-xs font-bold text-slate-700">
               <span>{bookingHours} Hours / Week</span>
-              <span className="text-[#246e7f] font-mono font-black text-sm">
+              <span className="text-[#1d6fe8] font-mono font-black text-sm">
                 ~{bookingHours * 4} Hours / Month
               </span>
             </div>
@@ -101,7 +101,7 @@ export function BookDevelopersWidget() {
               step="5"
               value={bookingHours}
               onChange={(e) => setBookingHours(Number(e.target.value))}
-              className="w-full accent-[#246e7f] cursor-pointer"
+              className="w-full accent-[#1d6fe8] cursor-pointer"
             />
             <div className="flex justify-between text-[10px] text-slate-400 font-mono">
               <span>10h (Part-Time)</span>
@@ -120,7 +120,7 @@ export function BookDevelopersWidget() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${
                 selectedCategory === cat
-                  ? 'bg-[#246e7f] text-white border-[#246e7f] shadow-md shadow-[#246e7f]/20 scale-105'
+                  ? 'bg-[#1d6fe8] text-white border-[#1d6fe8] shadow-md shadow-[#1d6fe8]/20 scale-105'
                   : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
               }`}
             >
@@ -138,16 +138,16 @@ export function BookDevelopersWidget() {
             return (
               <div
                 key={dev.id}
-                className="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:border-[#246e7f]/40 transition-all flex flex-col justify-between group"
+                className="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:border-[#1d6fe8]/40 transition-all flex flex-col justify-between group"
               >
                 <div className="space-y-4">
                   {/* Card Header */}
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="bg-[#e6f4f7] text-[#246e7f] text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                      <span className="bg-[#f1f5f9] text-[#1d6fe8] text-[10px] font-bold px-2.5 py-0.5 rounded-full">
                         {dev.category}
                       </span>
-                      <h3 className="text-base font-bold text-slate-900 mt-2 group-hover:text-[#246e7f] transition-colors">
+                      <h3 className="text-base font-bold text-slate-900 mt-2 group-hover:text-[#1d6fe8] transition-colors">
                         {dev.role}
                       </h3>
                       <div className="flex items-center gap-2 text-xs text-slate-500 mt-1">
@@ -162,7 +162,7 @@ export function BookDevelopersWidget() {
                       </div>
                     </div>
 
-                    <div className="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-[#246e7f] group-hover:text-white transition-colors flex-shrink-0">
+                    <div className="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-[#1d6fe8] group-hover:text-white transition-colors flex-shrink-0">
                       <Code2 className="w-5 h-5" />
                     </div>
                   </div>
@@ -212,7 +212,7 @@ export function BookDevelopersWidget() {
                       <span className="text-[10px] uppercase font-bold text-slate-400 block">
                         Est. for {bookingHours}h/wk
                       </span>
-                      <div className="text-xs font-bold text-[#246e7f]">
+                      <div className="text-xs font-bold text-[#1d6fe8]">
                         {formatPrice(weeklyEstINR, weeklyEstUSD)} / wk
                       </div>
                     </div>
@@ -221,7 +221,7 @@ export function BookDevelopersWidget() {
                   <button
                     type="button"
                     onClick={() => setActiveModalDev(dev)}
-                    className="w-full bg-[#246e7f] hover:bg-[#1a515e] text-white font-bold text-xs py-2.5 rounded-xl transition-all shadow-sm flex items-center justify-center gap-1.5 active:scale-95"
+                    className="w-full bg-[#1d6fe8] hover:bg-[#070b14] text-white font-bold text-xs py-2.5 rounded-xl transition-all shadow-sm flex items-center justify-center gap-1.5 active:scale-95"
                   >
                     <Calendar className="w-3.5 h-3.5" />
                     <span>Book Developer (Hourly / Monthly)</span>
@@ -259,7 +259,7 @@ export function BookDevelopersWidget() {
             ) : (
               <form onSubmit={handleBookSubmit} className="space-y-4">
                 <div>
-                  <span className="text-[11px] font-bold text-[#e06527] uppercase tracking-wider block">
+                  <span className="text-[11px] font-bold text-[#f97316] uppercase tracking-wider block">
                     Direct Engineer Booking
                   </span>
                   <h3 className="text-lg font-bold text-slate-900 mt-0.5">
@@ -277,7 +277,7 @@ export function BookDevelopersWidget() {
                       type="text"
                       required
                       placeholder="e.g. Rahul Sharma"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#246e7f]"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
                     />
                   </div>
                   <div>
@@ -286,7 +286,7 @@ export function BookDevelopersWidget() {
                       type="email"
                       required
                       placeholder="rahul@company.com"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#246e7f]"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
                     />
                   </div>
                 </div>
@@ -298,12 +298,12 @@ export function BookDevelopersWidget() {
                       type="tel"
                       required
                       placeholder="+91 81219 23831"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#246e7f]"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
                     />
                   </div>
                   <div>
                     <label className="text-xs font-semibold text-slate-700 block mb-1">Engagement Model</label>
-                    <select className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#246e7f]">
+                    <select className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]">
                       <option>Hourly ({bookingHours} Hours/Week)</option>
                       <option>Dedicated Full-Time (160 Hours/Month)</option>
                       <option>Ad-Hoc Bug Fixing Sprint (10 Hours)</option>
@@ -318,7 +318,7 @@ export function BookDevelopersWidget() {
                   <textarea
                     rows={3}
                     placeholder="Describe your current tech stack, task priorities, and ideal start date..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#246e7f]"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1d6fe8]"
                   />
                 </div>
 
@@ -330,7 +330,7 @@ export function BookDevelopersWidget() {
 
                   <button
                     type="submit"
-                    className="bg-[#246e7f] hover:bg-[#1a515e] text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#246e7f]/20 flex items-center gap-1.5"
+                    className="bg-[#1d6fe8] hover:bg-[#070b14] text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#1d6fe8]/20 flex items-center gap-1.5"
                   >
                     <span>Confirm & Book</span>
                     <Send className="w-3.5 h-3.5" />

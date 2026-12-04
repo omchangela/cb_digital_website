@@ -1,113 +1,104 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight, TrendingUp } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+import { ArrowUpRight, TrendingUp } from 'lucide-react';
 import { CASE_STUDIES } from '@/data/case-studies';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function OurWorkSection() {
-  const [featured, ...others] = CASE_STUDIES;
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.from('.case-anim-card', {
+        y: 26,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+    },
+    { scope: containerRef }
+  );
 
   return (
-    <section className="py-20 bg-white">
+    <section
+      ref={containerRef}
+      className="py-20 lg:py-24 bg-[#071121] bg-gradient-to-b from-[#071121] to-[#0b1c36] text-white"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#fff6ea] text-[#f4901e] text-xs font-bold uppercase tracking-wider mb-3">
-              Case Studies
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#f4901e]/20 border border-[#f4901e]/40 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+              03 / Selected Work
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#103766]">
-              Real Software Systems. Measurable Business Impact.
+            <h2 className="font-heading text-3xl sm:text-5xl font-extrabold text-white">
+              Proven Enterprise Case Studies
             </h2>
           </div>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-[#103766] text-[#103766] hover:text-white text-sm font-bold transition-colors self-start md:self-auto"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#f4901e] to-[#ea580c] text-white text-xs sm:text-sm font-bold transition-all self-start md:self-auto whitespace-nowrap shadow-lg"
           >
             <span>All Case Studies</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
 
-        {/* Featured Flagship Case Study (Horizontal Split) */}
-        {featured && (
-          <Link
-            href={`/projects/${featured.slug}`}
-            className="group grid grid-cols-1 lg:grid-cols-12 rounded-3xl border border-slate-200 bg-slate-50/70 overflow-hidden hover:border-[#1375bc]/50 hover-lift mb-8"
-          >
-            <div className="lg:col-span-6 relative min-h-[260px] bg-slate-100 overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={featured.thumbnailUrl}
-                alt={featured.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-            <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between space-y-6">
-              <div>
-                <div className="flex items-center gap-2 text-xs font-bold text-[#1375bc] mb-3">
-                  <span className="px-2.5 py-1 rounded-full bg-[#eaf4fc]">{featured.category}</span>
-                  <span className="text-slate-400">&bull;</span>
-                  <span className="text-slate-600">{featured.clientIndustry}</span>
-                </div>
-                <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#103766] group-hover:text-[#1375bc] transition-colors">
-                  {featured.title}
-                </h3>
-                <p className="text-sm text-slate-600 mt-3 leading-relaxed">{featured.solution}</p>
-              </div>
-
-              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-200/80">
-                {featured.metrics.map((metric) => (
-                  <div key={metric.label} className="bg-white rounded-xl p-3 border border-slate-200/70">
-                    <div className="font-heading font-extrabold text-base sm:text-lg text-[#1375bc] flex items-center gap-1">
-                      <span>{metric.value}</span>
-                      <TrendingUp className="w-3.5 h-3.5 text-[#f4901e]" />
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">{metric.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Link>
-        )}
-
-        {/* Secondary 3-Column Case Studies */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {others.map((study) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {CASE_STUDIES.map((study) => (
             <Link
               key={study.id}
               href={`/projects/${study.slug}`}
-              className="group bg-white rounded-3xl border border-slate-200 overflow-hidden hover:border-[#1375bc]/50 hover-lift flex flex-col"
+              className="case-anim-card group rounded-2xl bg-[#0e2240] border border-[#1375bc]/30 hover:border-[#f4901e] overflow-hidden transition-all flex flex-col shadow-xl"
             >
-              <div className="relative h-48 overflow-hidden bg-slate-100">
+              <div className="relative h-56 overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={study.thumbnailUrl}
                   alt={study.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#103766] text-[11px] font-bold shadow-xs">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0e2240] via-transparent to-transparent" />
+                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#103766]/90 backdrop-blur-md border border-[#19a5c7]/40 text-[11px] font-bold text-[#19a5c7]">
                   {study.category}
                 </span>
               </div>
 
-              <div className="p-6 flex-1 flex flex-col justify-between">
+              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
                 <div>
-                  <div className="text-[11px] font-semibold text-[#f4901e] mb-1">
-                    {study.clientIndustry}
+                  <div className="text-xs font-bold text-[#f4901e] mb-1.5">
+                    {study.clientName} &bull; {study.clientIndustry}
                   </div>
-                  <h3 className="font-heading text-lg font-bold text-[#103766] group-hover:text-[#1375bc] transition-colors">
+                  <h3 className="font-heading text-xl font-bold text-white group-hover:text-[#19a5c7] transition-colors">
                     {study.title}
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 mt-5 pt-4 border-t border-slate-100">
-                  {study.metrics.slice(0, 2).map((metric) => (
-                    <div key={metric.label} className="bg-slate-50 rounded-xl p-2.5">
-                      <div className="font-heading font-extrabold text-sm text-[#1375bc]">
-                        {metric.value}
+                <div className="grid grid-cols-3 gap-2.5 pt-4 border-t border-white/10">
+                  {study.metrics.map((metric) => (
+                    <div
+                      key={metric.label}
+                      className="bg-white/[0.06] border border-white/10 rounded-xl p-2.5"
+                    >
+                      <div className="font-heading font-extrabold text-sm sm:text-base text-white flex items-center gap-1">
+                        <span>{metric.value}</span>
+                        <TrendingUp className="w-3 h-3 text-[#f4901e]" />
                       </div>
-                      <div className="text-[10px] text-slate-500 line-clamp-1">{metric.label}</div>
+                      <div className="text-[10px] text-slate-300 line-clamp-1 mt-0.5">
+                        {metric.label}
+                      </div>
                     </div>
                   ))}
                 </div>

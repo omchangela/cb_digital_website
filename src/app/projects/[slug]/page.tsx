@@ -53,12 +53,12 @@ export default async function CaseStudyDetailPage({ params }: Props) {
 
         {/* Hero */}
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xs space-y-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#1375bc]">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#1d6fe8]">
             <span>{study.clientName}</span>
             <span>•</span>
             <span>{study.clientIndustry}</span>
             <span>•</span>
-            <span className="bg-[#eaf4fc] px-2 py-0.5 rounded">{study.category}</span>
+            <span className="bg-[#f1f5f9] px-2 py-0.5 rounded">{study.category}</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
@@ -85,7 +85,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
           </div>
 
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-3">
-            <h2 className="text-base font-bold text-[#1375bc]">CB Digital Solutions Architecture</h2>
+            <h2 className="text-base font-bold text-[#1d6fe8]">CB Digital Solutions Architecture</h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{study.solution}</p>
           </div>
         </div>

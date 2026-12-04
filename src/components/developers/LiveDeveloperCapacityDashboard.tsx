@@ -112,8 +112,8 @@ export const LiveDeveloperCapacityDashboard: React.FC<LiveCapacityDashboardProps
     <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-800 relative overflow-hidden mb-10">
       
       {/* Dynamic Background Glows */}
-      <div className="absolute -right-20 -top-20 w-80 h-80 bg-[#246E7F]/25 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-[#E06527]/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute -right-20 -top-20 w-80 h-80 bg-[#1d6fe8]/25 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-[#f97316]/20 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="relative z-10 space-y-6">
         
@@ -136,7 +136,7 @@ export const LiveDeveloperCapacityDashboard: React.FC<LiveCapacityDashboardProps
               </div>
 
               {/* Live concurrent clients viewing */}
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#246E7F]/20 text-teal-300 border border-[#246E7F]/30">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#1d6fe8]/20 text-teal-300 border border-[#1d6fe8]/30">
                 <Radio className="w-3 h-3 text-teal-400 animate-pulse" />
                 <span>{activeClientsLooking} active clients looking now</span>
               </div>
@@ -153,7 +153,7 @@ export const LiveDeveloperCapacityDashboard: React.FC<LiveCapacityDashboardProps
           {/* Live Demand Gauge Badge */}
           <div className="flex items-center gap-3.5 bg-gradient-to-br from-slate-800/90 to-slate-800/50 border border-slate-700/80 px-4 py-3 rounded-2xl shrink-0 shadow-lg">
             <div className="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center shrink-0">
-              <Flame className="w-5 h-5 text-[#E06527] animate-bounce" />
+              <Flame className="w-5 h-5 text-[#f97316] animate-bounce" />
             </div>
             <div className="text-left">
               <div className="text-sm font-extrabold text-white flex items-center gap-1.5">
@@ -264,13 +264,13 @@ export const LiveDeveloperCapacityDashboard: React.FC<LiveCapacityDashboardProps
             onClick={() => onSelectAvailabilityFilter('all')}
             className={`p-5 rounded-2xl text-left transition-all duration-300 border relative overflow-hidden group cursor-pointer ${
               currentFilter === 'all'
-                ? 'bg-slate-800 border-[#246E7F] ring-2 ring-[#246E7F]/50 shadow-xl'
+                ? 'bg-slate-800 border-[#1d6fe8] ring-2 ring-[#1d6fe8]/50 shadow-xl'
                 : 'bg-slate-800/60 hover:bg-slate-800 border-slate-700/60 hover:border-slate-500'
             }`}
           >
             <div className="flex items-center justify-between mb-3">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-200 border border-white/20">
-                <ShieldCheck className="w-3 h-3 text-[#E06527]" />
+                <ShieldCheck className="w-3 h-3 text-[#f97316]" />
                 Pre-Vetted
               </span>
               <Users className="w-4 h-4 text-slate-400" />

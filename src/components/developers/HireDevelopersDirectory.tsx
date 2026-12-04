@@ -85,8 +85,8 @@ export const HireDevelopersDirectory: React.FC = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#246E7F]/10 text-[#246E7F]">
-            <Sparkles className="w-3.5 h-3.5 text-[#E06527]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#1d6fe8]/10 text-[#1d6fe8]">
+            <Sparkles className="w-3.5 h-3.5 text-[#f97316]" />
             <span>Pre-Assessed & Hire-Ready Engineering Roster</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -136,7 +136,7 @@ export const HireDevelopersDirectory: React.FC = () => {
               1-Week Risk-Free Trial
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#246E7F]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1d6fe8]"></span>
               Direct GitHub Commits
             </span>
           </div>
@@ -164,13 +164,13 @@ export const HireDevelopersDirectory: React.FC = () => {
             <div className="flex items-center justify-center gap-3">
               <button
                 onClick={() => setFilters(INITIAL_FILTERS)}
-                className="px-4 py-2 text-xs font-bold text-white bg-[#246E7F] hover:bg-[#1b5563] rounded-lg transition-colors"
+                className="px-4 py-2 text-xs font-bold text-white bg-[#1d6fe8] hover:bg-[#070b14] rounded-lg transition-colors"
               >
                 Reset All Filters
               </button>
               <button
                 onClick={() => setSelectedDevForSimilar(DEVELOPERS_DATA[0])}
-                className="px-4 py-2 text-xs font-bold text-[#E06527] bg-[#E06527]/10 hover:bg-[#E06527]/20 rounded-lg transition-colors"
+                className="px-4 py-2 text-xs font-bold text-[#f97316] bg-[#f97316]/10 hover:bg-[#f97316]/20 rounded-lg transition-colors"
               >
                 Request Custom Developer Match
               </button>
